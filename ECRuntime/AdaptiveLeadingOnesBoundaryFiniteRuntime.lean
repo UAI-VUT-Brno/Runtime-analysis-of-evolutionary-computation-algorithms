@@ -9,6 +9,10 @@ import Mathlib
 namespace ECRuntime
 
 /-!
+Historical checkpoint/design notes follow. Current endpoint extensions and
+local verification are recorded in the P01 theorem-completion roadmap.
+
+
 Stage 229 (NEW, pending approval and open proof): the substantial
 adaptive finite expected-runtime statement. The intended proof combines
 Stage 227 positive mask-progress, Stage 228 finite uniformization,
@@ -16,11 +20,12 @@ and the generic harmonic fitness-level/Bellman supersolution results.
 The statement is NOT treated as a proved premise for Stage 225.
 -/
 
-/-- A strictly interior adaptive schedule gives a finite unrestricted
-expected time to any fixed nonterminal LeadingOnes boundary. -/
-theorem proposed_leadingOnesAdaptive_boundaryRuntime_ne_top
+/-- An admissible adaptive schedule with positive exit hazards at every
+nonterminal level has finite expected time to each LeadingOnes boundary. -/
+theorem leadingOnesAdaptive_boundaryRuntime_ne_top_of_pos_exitMass
     {n : Nat} (rate : Nat -> Real)
-    (hrate : ∀ j : Nat, j <= n -> 0 < rate j ∧ rate j < 1)
+    (hrate : ∀ j : ℕ, j ≤ n → 0 ≤ rate j ∧ rate j ≤ 1)
+    (hexit : ∀ j : ℕ, j < n → 0 < rate j * (1 - rate j) ^ j)
     (i : Fin n) (x : BitString n) :
     runtimeSup (leadingOnesAdaptiveTransition rate)
       (potentialTarget (leadingOnesBoundaryPotential i)) x ≠ ⊤ := by
@@ -38,8 +43,12 @@ theorem proposed_leadingOnesAdaptive_boundaryRuntime_ne_top
     intro y
     by_cases hy : 0 < V y
     · simp only [positiveMass, if_pos hy]
-      exact proposed_leadingOnesAdaptive_boundaryMaskProgress_pos
-        rate hrate i y (by simpa only [V] using hy)
+      have hy' : 0 < leadingOnesBoundaryPotential i y := by simpa only [V] using hy
+      have hbelow : leadingOnes y < i.val := by
+        simpa [leadingOnesBoundaryPotential] using hy'
+      have hr := hrate (leadingOnes y) (leadingOnes_le y)
+      exact (hexit (leadingOnes y) (hbelow.trans i.isLt)).trans_le
+        (leadingOnesBoundaryPotential_progressMass_lower hr.1 hr.2 i y hy')
     · simp [positiveMass, hy]
   obtain ⟨delta, hdelta, hfloor⟩ :=
     proposed_finite_positive_uniform_lower positiveMass hpos
@@ -49,7 +58,7 @@ theorem proposed_leadingOnesAdaptive_boundaryRuntime_ne_top
   have hw : ∀ y mask, 0 ≤ w y mask := by
     intro y mask
     have hr := hrate (leadingOnes y) (leadingOnes_le y)
-    exact mutationMaskWeight_nonneg hr.1.le hr.2.le mask
+    exact mutationMaskWeight_nonneg hr.1 hr.2 mask
   have hsum : ∀ y, ∑ mask : MutationMask n, w y mask = 1 := by
     intro y
     exact mutationMaskWeight_sum n (rate (leadingOnes y))
@@ -95,5 +104,18 @@ theorem proposed_leadingOnesAdaptive_boundaryRuntime_ne_top
     (leadingOnesAdaptiveTransition rate) (potentialTarget V)
     (harmonicLevelRuntime c V) hB x
   exact ne_top_of_le_ne_top (by simp) hbound
+
+/-- Compatibility with the previously exported interior-schedule statement. -/
+theorem proposed_leadingOnesAdaptive_boundaryRuntime_ne_top
+    {n : Nat} (rate : Nat -> Real)
+    (hrate : ∀ j : Nat, j <= n -> 0 < rate j ∧ rate j < 1)
+    (i : Fin n) (x : BitString n) :
+    runtimeSup (leadingOnesAdaptiveTransition rate)
+      (potentialTarget (leadingOnesBoundaryPotential i)) x ≠ ⊤ := by
+  apply leadingOnesAdaptive_boundaryRuntime_ne_top_of_pos_exitMass rate
+    (fun j hj => ⟨(hrate j hj).1.le, (hrate j hj).2.le⟩) ?_ i x
+  intro j hj
+  exact mul_pos (hrate j hj.le).1 (pow_pos (sub_pos.mpr (hrate j hj.le).2) j)
+
 
 end ECRuntime

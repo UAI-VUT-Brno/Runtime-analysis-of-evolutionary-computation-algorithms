@@ -52,16 +52,17 @@ private theorem adaptiveFirstCrossing_cylinder_mass
 
 /-- Statewise normalized first-crossing mass is a consequence of the certified
 adaptive almost-sure boundary hitting theorem and disjoint cylinders. -/
-private theorem adaptiveFirstCrossing_fixedInitial_tsum_one
+theorem adaptiveFirstCrossing_fixedInitial_tsum_one
     {n : Nat} [MeasurableSpace (BitString n)]
     [MeasurableSingletonClass (BitString n)]
     (rate : Nat → Real)
-    (hrate : ∀ j : Nat, j ≤ n → 0 < rate j ∧ rate j < 1)
+    (hrate : ∀ j : ℕ, j ≤ n → 0 ≤ rate j ∧ rate j ≤ 1)
+    (hexit : ∀ j : ℕ, j < n → 0 < rate j * (1 - rate j) ^ j)
     (i : Fin n) (x : BitString n) :
     (∑' t : Nat, ENNReal.ofReal
       (leadingOnesAdaptiveFixedInitialFirstCrossingMass (t := t) rate i x)) = 1 := by
   have hrate' : ∀ j : Nat, j ≤ n → 0 ≤ rate j ∧ rate j ≤ 1 :=
-    fun j hj => ⟨(hrate j hj).1.le, (hrate j hj).2.le⟩
+    hrate
   calc
     (∑' t : Nat, ENNReal.ofReal
       (leadingOnesAdaptiveFixedInitialFirstCrossingMass (t := t) rate i x)) =
@@ -77,8 +78,8 @@ private theorem adaptiveFirstCrossing_fixedInitial_tsum_one
       apply tsum_congr
       intro t
       exact adaptiveFirstCrossing_cylinder_mass rate hrate' i x
-    _ = 1 := proposed_leadingOnesAdaptive_eventuallyCrossesBoundary_ae
-      rate hrate i x
+    _ = 1 := leadingOnesAdaptive_eventuallyCrossesBoundary_ae_of_pos_exitMass
+      rate hrate hexit i x
 
 /-- Fixed-time adaptive first-crossing mass has the same finite uniform
 averaging and `ENNReal.ofReal` conversion as the fixed-rate special case. -/
@@ -142,11 +143,12 @@ private theorem adaptiveFirstCrossing_total_eq_tsum_finite
       rw [hreal, ENNReal.ofReal_mul (by norm_num : 0 ≤ (2 : Real))]
       norm_num
 
-/-- Under a strictly interior schedule, every first-crossing branch accounts
-for a probability-one event in total. -/
-theorem proposed_leadingOnesAdaptive_firstCrossingTotal_eq_one
+/-- Under an admissible schedule with positive nonterminal exit hazards,
+the aggregate first-crossing mass is one. -/
+theorem leadingOnesAdaptive_firstCrossingTotal_eq_one_of_pos_exitMass
     {n : Nat} (rate : Nat → Real)
-    (hrate : ∀ j : Nat, j ≤ n → 0 < rate j ∧ rate j < 1)
+    (hrate : ∀ j : ℕ, j ≤ n → 0 ≤ rate j ∧ rate j ≤ 1)
+    (hexit : ∀ j : ℕ, j < n → 0 < rate j * (1 - rate j) ^ j)
     (i : Fin n) :
     leadingOnesAdaptiveEventualFirstCrossingTotalMass rate i = 1 := by
   classical
@@ -155,7 +157,7 @@ theorem proposed_leadingOnesAdaptive_firstCrossingTotal_eq_one
     ⟨fun _ => by simp⟩
   haveI : Nonempty (BitString n) := ⟨fun _ => false⟩
   have hrate' : ∀ j : Nat, j ≤ n → 0 ≤ rate j ∧ rate j ≤ 1 :=
-    fun j hj => ⟨(hrate j hj).1.le, (hrate j hj).2.le⟩
+    hrate
   calc
     leadingOnesAdaptiveEventualFirstCrossingTotalMass rate i =
         ∑' t : Nat,
@@ -204,7 +206,7 @@ theorem proposed_leadingOnesAdaptive_firstCrossingTotal_eq_one
       congr 1
       apply Finset.sum_congr rfl
       intro x _hx
-      exact adaptiveFirstCrossing_fixedInitial_tsum_one rate hrate i x
+      exact adaptiveFirstCrossing_fixedInitial_tsum_one rate hrate hexit i x
     _ = 1 := by
       have hcard : Fintype.card (BitString n) ≠ 0 := Fintype.card_ne_zero
       rw [Finset.sum_const, Finset.card_univ]
@@ -212,5 +214,17 @@ theorem proposed_leadingOnesAdaptive_firstCrossingTotal_eq_one
       apply ENNReal.inv_mul_cancel
       · exact_mod_cast hcard
       · exact ENNReal.natCast_ne_top _
+
+/-- Compatibility with the previously exported interior-schedule statement. -/
+theorem proposed_leadingOnesAdaptive_firstCrossingTotal_eq_one
+    {n : Nat} (rate : Nat → Real)
+    (hrate : ∀ j : Nat, j ≤ n → 0 < rate j ∧ rate j < 1)
+    (i : Fin n) :
+    leadingOnesAdaptiveEventualFirstCrossingTotalMass rate i = 1 := by
+  apply leadingOnesAdaptive_firstCrossingTotal_eq_one_of_pos_exitMass rate
+    (fun j hj => ⟨(hrate j hj).1.le, (hrate j hj).2.le⟩) ?_ i
+  intro j hj
+  exact mul_pos (hrate j hj.le).1 (pow_pos (sub_pos.mpr (hrate j hj.le).2) j)
+
 
 end ECRuntime

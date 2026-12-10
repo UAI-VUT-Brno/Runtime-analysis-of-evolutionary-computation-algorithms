@@ -270,4 +270,208 @@ theorem wittMutationLinearPotential_standardMutationRate_eq_wittStandardLinearPo
   exact wittMutationPotentialWeight_standardMutationRate_eq_wittStandardPotentialWeight
     hn w i
 
+
+/-- Exact source adaptive coefficients, written as a nonempty suffix minimum. -/
+noncomputable def wittAdaptivePotentialWeight {n : ℕ}
+    (p alpha : ℝ) (w : Fin n → ℝ) (i : Fin n) : ℝ := by
+  classical
+  exact w i * ((Finset.univ.filter (fun j : Fin n => i ≤ j)).inf'
+    ⟨i, by simp⟩ (fun j =>
+      (1 + alpha * p / (1 - p) ^ (n - 1)) ^ (n - 1 - j.val) / w j))
+
+/-- Source min recursion, coefficient bounds and attained-cap ratio geometry
+for the full mutation-rate domain of the general upper theorem. -/
+theorem wittAdaptivePotentialWeight_geometry {n : ℕ} {p alpha : ℝ}
+    (hp0 : 0 < p) (hp1 : p < 1) (ha : 1 < alpha)
+    (w : Fin n → ℝ) (hw : PositiveLinearWeights w) (horder : NonincreasingLinearWeights w) :
+    let B : ℝ := 1 + alpha * p / (1 - p) ^ (n - 1)
+    let G : Fin n → ℝ := fun i => B ^ (n - 1 - i.val)
+    let g := wittAdaptivePotentialWeight p alpha w
+    (∀ i, 1 ≤ g i ∧ g i ≤ G i) ∧
+      (∀ i j, i ≤ j → g i / w i ≤ g j / w j ∧ g j ≤ g i) ∧
+      (∀ i j, j.val = i.val + 1 → g i = min (G i) (g j * w i / w j)) ∧
+      ∀ i, ∃ k, i ≤ k ∧ g k = G k ∧ g i / w i = G k / w k ∧
+        ∀ j, j ≤ k → g j / w j ≤ g i / w i := by
+  classical
+  let B : ℝ := 1 + alpha * p / (1 - p) ^ (n - 1)
+  let G : Fin n → ℝ := fun i => B ^ (n - 1 - i.val)
+  let S : Fin n → Finset (Fin n) := fun i => Finset.univ.filter (fun j => i ≤ j)
+  have hS (i : Fin n) : (S i).Nonempty := ⟨i, by simp [S]⟩
+  let rho : Fin n → ℝ := fun i => (S i).inf' (hS i) (fun j => G j / w j)
+  let g := wittAdaptivePotentialWeight p alpha w
+  have hg (i : Fin n) : g i = w i * rho i := rfl
+  have hB : 1 ≤ B := by
+    have ha0 : 0 ≤ alpha := by linarith only [ha]
+    have hq : 0 ≤ 1 - p := sub_nonneg.mpr hp1.le
+    have hh : 0 ≤ alpha * p / (1 - p) ^ (n - 1) := by positivity
+    dsimp only [B]
+    linarith only [hh]
+  have hG1 (i : Fin n) : 1 ≤ G i := one_le_pow₀ hB
+  have hGp (i : Fin n) : 0 < G i := lt_of_lt_of_le zero_lt_one (hG1 i)
+  have hGmono (i j : Fin n) (hij : i ≤ j) : G j ≤ G i := by
+    apply pow_le_pow_right₀ hB
+    have hij' : i.val ≤ j.val := hij
+    omega
+  have hrle (i j : Fin n) (hij : i ≤ j) : rho i ≤ G j / w j :=
+    Finset.inf'_le _ (by simp [S, hij])
+  have hrmono (i j : Fin n) (hij : i ≤ j) : rho i ≤ rho j := by
+    apply Finset.le_inf'
+    intro k hk
+    exact hrle i k (hij.trans (by simpa only [S, Finset.mem_filter, Finset.mem_univ, true_and] using hk))
+  have hratt (i : Fin n) : ∃ k, i ≤ k ∧ rho i = G k / w k := by
+    obtain ⟨k, hk, he⟩ := Finset.exists_mem_eq_inf' (hS i) (fun j => G j / w j)
+    exact ⟨k, (by simpa only [S, Finset.mem_filter, Finset.mem_univ, true_and] using hk), he⟩
+  have hrpos (i : Fin n) : 0 < rho i := by
+    obtain ⟨k, _, hk⟩ := hratt i
+    rw [hk]
+    exact div_pos (hGp k) (hw k)
+  have hratio (i : Fin n) : g i / w i = rho i := by
+    rw [hg]
+    exact mul_div_cancel_left₀ _ (hw i).ne'
+  have hupper (i : Fin n) : g i ≤ G i := by
+    calc
+      g i = w i * rho i := hg i
+      _ ≤ w i * (G i / w i) := mul_le_mul_of_nonneg_left (hrle i i le_rfl) (hw i).le
+      _ = G i := by field_simp [(hw i).ne']
+  have hlower (i : Fin n) : 1 ≤ g i := by
+    have hrlo : 1 / w i ≤ rho i := by
+      apply Finset.le_inf'
+      intro j hj
+      have hij : i ≤ j := by simpa only [S, Finset.mem_filter, Finset.mem_univ, true_and] using hj
+      apply (div_le_div_iff₀ (hw i) (hw j)).2
+      have hweights : w j ≤ w i := horder i j hij
+      have hh := mul_le_mul_of_nonneg_right (hG1 j) (hw i).le
+      nlinarith only [hweights, hh]
+    calc
+      1 = w i * (1 / w i) := by field_simp [(hw i).ne']
+      _ ≤ w i * rho i := mul_le_mul_of_nonneg_left hrlo (hw i).le
+      _ = g i := (hg i).symm
+  have hgmono (i j : Fin n) (hij : i ≤ j) : g j ≤ g i := by
+    obtain ⟨k, hik, hk⟩ := hratt i
+    by_cases hjk : j ≤ k
+    · calc
+        g j = w j * rho j := hg j
+        _ ≤ w j * (G k / w k) := mul_le_mul_of_nonneg_left (hrle j k hjk) (hw j).le
+        _ ≤ w i * (G k / w k) := mul_le_mul_of_nonneg_right (horder i j hij)
+          (div_nonneg (hGp k).le (hw k).le)
+        _ = g i := by rw [hg, hk]
+    · have hkj : k ≤ j := le_of_not_ge hjk
+      have hcap : G k ≤ g i := by
+        calc
+          G k = w k * (G k / w k) := by field_simp [(hw k).ne']
+          _ ≤ w i * (G k / w k) := mul_le_mul_of_nonneg_right (horder i k hik)
+            (div_nonneg (hGp k).le (hw k).le)
+          _ = g i := by rw [hg, hk]
+      exact (hupper j).trans ((hGmono k j hkj).trans hcap)
+  refine ⟨fun i => ⟨hlower i, hupper i⟩, ?_, ?_, ?_⟩
+  · intro i j hij
+    exact ⟨by rw [hratio, hratio]; exact hrmono i j hij, hgmono i j hij⟩
+  · intro i j hadj
+    have hij : i ≤ j := by show i.val ≤ j.val; omega
+    have hmin : rho i = min (G i / w i) (rho j) := by
+      apply le_antisymm (le_min (hrle i i le_rfl) (hrmono i j hij))
+      apply Finset.le_inf'
+      intro k hk
+      have hik : i ≤ k := by simpa only [S, Finset.mem_filter, Finset.mem_univ, true_and] using hk
+      by_cases hki : k = i
+      · subst k; exact min_le_left _ _
+      · have hjk : j ≤ k := by
+          show j.val ≤ k.val
+          have hlt : i < k := lt_of_le_of_ne hik (Ne.symm hki)
+          have hlt' : i.val < k.val := hlt
+          omega
+        exact (min_le_right _ _).trans (hrle j k hjk)
+    calc
+      g i = w i * min (G i / w i) (rho j) := by rw [hg, hmin]
+      _ = min (G i) (g j * w i / w j) := by
+        rw [mul_min_of_nonneg _ _ (hw i).le]
+        congr 1
+        · field_simp [(hw i).ne']
+        · rw [hg]
+          field_simp [(hw j).ne']
+  · intro i
+    obtain ⟨k, hik, hk⟩ := hratt i
+    have hrk : rho k = rho i := le_antisymm ((hrle k k le_rfl).trans hk.ge) (hrmono i k hik)
+    refine ⟨k, hik, ?_, ?_, ?_⟩
+    · change g k = G k
+      rw [hg, hrk, hk]
+      field_simp [(hw k).ne']
+    · rw [hratio, hk]
+    · intro j hjk
+      rw [hratio, hratio, hk]
+      exact hrle j k hjk
+
+
+private theorem adaptiveGamma_sum_mul (B : ℝ) (n : ℕ) :
+    (∑ i : Fin n, B ^ (n - 1 - i.val)) * (B - 1) = B ^ n - 1 := by
+  rw [Fin.sum_univ_eq_sum_range (fun i => B ^ (n - 1 - i)) n,
+    Finset.sum_range_reflect (fun i => B ^ i) n]
+  exact geom_sum_mul B n
+
+/-- Exact pointwise initial logarithmic bound for the source adaptive potential,
+retaining the slack needed to recover the source real-threshold tail bound. -/
+theorem wittAdaptivePotential_initial_bounds {n : ℕ} (hn : 0 < n)
+    {p alpha : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (ha : 1 < alpha)
+    (w : Fin n → ℝ) (hw : PositiveLinearWeights w) (hm : NonincreasingLinearWeights w)
+    (x : BitString n) (hx : x ≠ allOnes n) :
+    let V := linearErrorPotential (wittAdaptivePotentialWeight p alpha w) x
+    let s := (1 - p) ^ (n - 1)
+    1 ≤ V ∧ Real.log V ≤ (n : ℝ) * alpha * p / s + Real.log (s / p) - Real.log alpha := by
+  classical
+  let g := wittAdaptivePotentialWeight p alpha w
+  let V : ℝ := linearErrorPotential g x
+  let s : ℝ := (1 - p) ^ (n - 1)
+  let t : ℝ := alpha * p / s
+  let B : ℝ := 1 + t
+  have hs : 0 < s := pow_pos (sub_pos.mpr hp1) _
+  have halpha : 0 < alpha := lt_trans zero_lt_one ha
+  have ht : 0 < t := div_pos (mul_pos halpha hp0) hs
+  have hB : 0 < B := by dsimp only [B]; linarith only [ht]
+  have hBt : B - 1 = t := by dsimp only [B]; ring
+  have hN : 0 < (n : ℝ) := by exact_mod_cast hn
+  have hgeom := wittAdaptivePotentialWeight_geometry hp0 hp1 ha w hw hm
+  have hg1 : ∀ i, 1 ≤ g i := fun i => (hgeom.1 i).1
+  have hG (i : Fin n) : g i ≤ B ^ (n - 1 - i.val) := (hgeom.1 i).2
+  have hz : 1 ≤ zeroCount x := by
+    have hne : zeroCount x ≠ 0 := fun h => hx ((zeroCount_eq_zero_iff_allOnes x).1 h)
+    omega
+  have hV1 : 1 ≤ V :=
+    (show (1 : ℝ) ≤ (zeroCount x : ℝ) by exact_mod_cast hz).trans
+      (zeroCount_le_linearErrorPotential g hg1 x)
+  have hV : 0 < V := lt_of_lt_of_le zero_lt_one hV1
+  have hupper : V ≤ ∑ i : Fin n, B ^ (n - 1 - i.val) := by
+    dsimp only [V, linearErrorPotential]
+    apply Finset.sum_le_sum
+    intro i _
+    cases hxi : x i with
+    | false => simpa [hxi, bitValueReal] using hG i
+    | true => simpa [hxi, bitValueReal] using (pow_nonneg hB.le (n - 1 - i.val))
+  have hprod : V * t ≤ B ^ n := by
+    calc
+      _ ≤ (∑ i : Fin n, B ^ (n - 1 - i.val)) * t :=
+        mul_le_mul_of_nonneg_right hupper ht.le
+      _ = B ^ n - 1 := by
+        have hh := adaptiveGamma_sum_mul B n
+        rwa [hBt] at hh
+      _ ≤ _ := by linarith
+  have hlogs : Real.log V + Real.log t ≤ (n : ℝ) * Real.log B := by
+    have hh := Real.log_le_log (mul_pos hV ht) hprod
+    rwa [Real.log_mul hV.ne' ht.ne', Real.log_pow] at hh
+  have hlogB : Real.log B ≤ t := by
+    calc
+      _ ≤ B - 1 := Real.log_le_sub_one_of_pos hB
+      _ = t := hBt
+  have hscale := mul_le_mul_of_nonneg_left hlogB hN.le
+  have hlogt : Real.log t = Real.log alpha - Real.log (s / p) := by
+    dsimp only [t]
+    rw [Real.log_div (mul_ne_zero halpha.ne' hp0.ne') hs.ne',
+      Real.log_mul halpha.ne' hp0.ne', Real.log_div hs.ne' hp0.ne']
+    ring
+  change 1 ≤ V ∧ Real.log V ≤ (n : ℝ) * alpha * p / s + Real.log (s / p) - Real.log alpha
+  refine ⟨hV1, ?_⟩
+  rw [hlogt] at hlogs
+  calc
+    _ ≤ (n : ℝ) * t + Real.log (s / p) - Real.log alpha := by linarith only [hlogs, hscale]
+    _ = _ := by dsimp only [t]; ring
+
 end ECRuntime
