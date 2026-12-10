@@ -1,0 +1,6 @@
+import ECRuntimeMOCO.StageProof119Promoted
+import ECRuntimeMOCOTest.StageProof118PromotedChecks
+import ECRuntimeMOCOTest.OneMinMaxSourceTotalStochasticChecks
+import ECRuntimeMOCOTest.CauchyMinimizationPopulationTournamentChecks
+
+/-! Rechecks all individually certified frozen statement files. -/

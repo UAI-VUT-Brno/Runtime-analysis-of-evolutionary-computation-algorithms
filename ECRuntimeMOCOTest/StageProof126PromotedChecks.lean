@@ -1,0 +1,6 @@
+import ECRuntimeMOCO.StageProof125Promoted
+import ECRuntimeMOCOTest.StageProof125PromotedChecks
+import ECRuntimeMOCOTest.LOTZSourceTwoPhasePreFrontDriftChecks
+import ECRuntimeMOCOTest.CauchySourceTaggedPopulationSizeChecks
+
+/-! Rechecks all individually certified frozen statement files. -/

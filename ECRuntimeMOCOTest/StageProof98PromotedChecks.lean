@@ -1,0 +1,8 @@
+import ECRuntimeMOCO.StageProof98Promoted
+import ECRuntimeMOCOTest.StageProof97PromotedChecks
+import ECRuntimeMOCOTest.VVActualAllTimeMarginalChecks
+import ECRuntimeMOCOTest.OneMinMaxEvaluationThetaBoundsChecks
+import ECRuntimeMOCOTest.RudolphActualAllTimeMarginalChecks
+import ECRuntimeMOCOTest.CauchyTournamentSurvivorLawChecks
+
+/-! Import-only composition of previously HPC-certified exact types. -/

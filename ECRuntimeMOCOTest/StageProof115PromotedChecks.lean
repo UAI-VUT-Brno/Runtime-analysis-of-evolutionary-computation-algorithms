@@ -1,0 +1,6 @@
+import ECRuntimeMOCO.StageProof115Promoted
+import ECRuntimeMOCOTest.StageProof114PromotedChecks
+import ECRuntimeMOCOTest.LOTZSourceTwoPhaseInvariantChecks
+import ECRuntimeMOCOTest.RudolphSourceElitistSelectionChecks
+
+/-! Rechecks all individually certified frozen statement files. -/

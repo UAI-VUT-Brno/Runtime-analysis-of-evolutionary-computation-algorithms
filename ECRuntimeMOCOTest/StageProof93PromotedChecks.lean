@@ -1,0 +1,8 @@
+import ECRuntimeMOCO.StageProof93Promoted
+import ECRuntimeMOCOTest.StageProof92PromotedChecks
+import ECRuntimeMOCOTest.VVHistoryLastRowExactChecks
+import ECRuntimeMOCOTest.LOTZPreParetoSingletonSharpMassChecks
+import ECRuntimeMOCOTest.RudolphHistoryLastRowExactChecks
+import ECRuntimeMOCOTest.CauchyTournamentTopKExactCardChecks
+
+/-! Retain all previously approved, independently HPC-verified exact theorem types. -/

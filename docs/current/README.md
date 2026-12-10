@@ -70,6 +70,33 @@ This document deliberately distinguishes three different relationships between t
 
 This distinction is especially important for the 2024 static unary-unbiased linear-function paper: the repository has found a conditioning issue in an intermediate displayed step and has therefore built a corrected factorial-moment route instead of certifying the published proof verbatim.
 
+## Multiobjective and continuous coverage
+
+| Paper | Formalization status |
+|---|---|
+| [Rudolph and Agapie (2000)](papers/rudolph-agapie-2000.md) | Actual-history conditional observation blocks verified. VV archive convergence remains open. |
+| [Laumanns, Thiele and Zitzler (2004)](papers/laumanns-thiele-zitzler-2004.md) | Expected LOTZ evaluation bounds and the geometric late tail verified. The published early-completion bound remains open. |
+| [Covantes Osuna et al. (2020)](papers/covantes-osuna-et-al-2020.md) | Finite observed cylinder probabilities agree on the source and model paths. The evaluation-runtime transfer remains open. |
+| [Rudolph (1996)](papers/rudolph-1996.md) | Fixed-target convergence and source elitist selection verified under the stated local hypotheses. Arbitrary initial laws and all thresholds remain to be assembled. |
+| [Zhang and Hu (2015)](papers/zhang-hu-2015.md) | Fixed-parent mutation/tournament laws and a tied-best loss witness verified. The parent-dependent population kernel remains open. |
+
+The five paper suites remain partial. The additional proof and check roots use
+the same pinned toolchain and Mathlib as the core library. For an opt-in build,
+copy the baseline configuration and add the two libraries to the copy.
+
+```sh
+cp lakefile.toml lakefile.moco.toml
+cat >> lakefile.moco.toml <<'EOF'
+
+[[lean_lib]]
+name = "ECRuntimeMOCO"
+
+[[lean_lib]]
+name = "ECRuntimeMOCOTest"
+EOF
+lake -f lakefile.moco.toml build ECRuntimeMOCO ECRuntimeMOCOTest
+```
+
 ## Paper-by-paper coverage
 
 One file per paper in [`papers/`](papers/); the status levels are defined in

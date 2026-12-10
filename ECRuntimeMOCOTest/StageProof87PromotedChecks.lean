@@ -1,0 +1,8 @@
+import ECRuntimeMOCO.StageProof87Promoted
+import ECRuntimeMOCOTest.StageProof86PromotedChecks
+import ECRuntimeMOCOTest.VVActualJointSuccessorChecks
+import ECRuntimeMOCOTest.LOTZPreParetoNonboundaryComparableChecks
+import ECRuntimeMOCOTest.RudolphActualJointSuccessorChecks
+import ECRuntimeMOCOTest.CauchyTournamentIndexOrderTransitiveChecks
+
+/-! Frozen exact-type regression checks of unchanged Proof86 promotions. -/

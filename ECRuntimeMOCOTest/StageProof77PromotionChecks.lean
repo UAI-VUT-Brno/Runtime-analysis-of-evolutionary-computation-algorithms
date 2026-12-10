@@ -1,0 +1,6 @@
+import ECRuntimeMOCO.StageProof77Promoted
+import ECRuntimeMOCOTest.VVTimeZeroPrefixLawChecks
+import ECRuntimeMOCOTest.LOTZFirstPhaseOccupiedLevelsChecks
+import ECRuntimeMOCOTest.RudolphTimeZeroPrefixLawChecks
+import ECRuntimeMOCOTest.CauchyTournamentStrictOrderingChecks
+/-! All four original frozen type regressions remain in scope. -/

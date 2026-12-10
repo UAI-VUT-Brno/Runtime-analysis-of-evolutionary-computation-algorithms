@@ -1,0 +1,5 @@
+import ECRuntimeMOCO.StageProof137Promoted
+import ECRuntimeMOCO.CauchyTournamentNonabsorbingTies
+
+/-! Proof 138 approved owner-HPC-clean import-only composition.
+No candidate is promoted without exact-type and transitive-axiom gates. -/

@@ -1,0 +1,12 @@
+import ECRuntimeMOCO.StageProof92Promoted
+import ECRuntimeMOCOTest.StageProof89PromotedChecks
+import ECRuntimeMOCOTest.LOTZPreParetoBoundaryComparableChecks
+import ECRuntimeMOCOTest.LOTZPreParetoOneBitSingletonChecks
+import ECRuntimeMOCOTest.LOTZPreParetoSingletonKernelClosedChecks
+import ECRuntimeMOCOTest.OneMinMaxEvaluationLogEnvelopeChecks
+import ECRuntimeMOCOTest.CauchyTournamentRankBoundChecks
+import ECRuntimeMOCOTest.CauchyTournamentTopKCardBoundChecks
+import ECRuntimeMOCOTest.CauchyTournamentRankPermutationChecks
+
+/-! Exact frozen theorem-type checks for every seven freshly promoted
+Proof91 modules, with all prior certified checks imported transitively. -/

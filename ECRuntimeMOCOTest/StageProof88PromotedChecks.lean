@@ -1,0 +1,7 @@
+import ECRuntimeMOCO.StageProof88Promoted
+import ECRuntimeMOCOTest.StageProof87PromotedChecks
+import ECRuntimeMOCOTest.VVActualNextStateMarginalChecks
+import ECRuntimeMOCOTest.LOTZPreParetoMiddleComparableChecks
+import ECRuntimeMOCOTest.RudolphActualNextStateMarginalChecks
+
+/-! Frozen original exact theorem-type tests of Proof87 promotions. -/

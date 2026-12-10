@@ -1,0 +1,7 @@
+import ECRuntimeMOCO.StageProof127Promoted
+import ECRuntimeMOCOTest.StageProof127PromotedChecks
+import ECRuntimeMOCOTest.LOTZSourceFirstFrontUniformLowerChecks
+import ECRuntimeMOCOTest.OneMinMaxSourceObservedPrefixLawChecks
+import ECRuntimeMOCOTest.CauchySourceJointBatchTournamentChecks
+
+/-! Rechecks all individually certified frozen statement files. -/

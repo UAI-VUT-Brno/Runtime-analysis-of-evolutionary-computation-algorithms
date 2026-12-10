@@ -1,0 +1,11 @@
+import ECRuntimeMOCO.StageProof101Promoted
+import ECRuntimeMOCOTest.StageProof100PromotedChecks
+import ECRuntimeMOCOTest.VVActualFiniteFrontWindowChecks
+import ECRuntimeMOCOTest.VVActualUniformIrreducibleWindowChecks
+import ECRuntimeMOCOTest.VVActualKernelPowerWindowChecks
+import ECRuntimeMOCOTest.OneMinMaxRepresentativeNextWeightChecks
+import ECRuntimeMOCOTest.RudolphActualCompleteConvergenceChecks
+import ECRuntimeMOCOTest.CauchyTournamentFitnessOrderInvariantChecks
+
+/-! Previously HPC-certified frozen exact-type checks for all six
+Proof100 promotions; source and test imports are kept unchanged. -/

@@ -1,0 +1,8 @@
+import ECRuntimeMOCO.StageProof81Promoted
+import ECRuntimeMOCOTest.StageProof80PromotionChecks
+import ECRuntimeMOCOTest.VVTimeZeroTrajMeasureBridgeChecks
+import ECRuntimeMOCOTest.OneMinMaxSingletonExactRuntimeChecks
+import ECRuntimeMOCOTest.RudolphDiracTrajMeasureBridgeChecks
+import ECRuntimeMOCOTest.CauchyTournamentJointOpponentSupportChecks
+
+/-! Reuse frozen source checks; this file adds no restatement. -/

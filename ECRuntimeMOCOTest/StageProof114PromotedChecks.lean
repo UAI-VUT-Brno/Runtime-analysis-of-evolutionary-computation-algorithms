@@ -1,0 +1,8 @@
+import ECRuntimeMOCO.StageProof114Promoted
+import ECRuntimeMOCOTest.StageProof113PromotedChecks
+import ECRuntimeMOCOTest.LOTZReverseHazardUpperChecks
+import ECRuntimeMOCOTest.LOTZCanonicalIntervalStepClosureChecks
+import ECRuntimeMOCOTest.LOTZCanonicalIntervalKernelClosedChecks
+import ECRuntimeMOCOTest.CauchyTournamentMinimizationCounterexampleChecks
+
+/-! Rechecks all individually certified frozen statement files. -/

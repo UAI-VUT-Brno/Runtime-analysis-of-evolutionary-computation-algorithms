@@ -1,0 +1,7 @@
+import ECRuntimeMOCO.StageProof85Promoted
+import ECRuntimeMOCOTest.StageProof84PromotedChecks
+import ECRuntimeMOCOTest.LOTZPrefixSuffixDisjointChecks
+import ECRuntimeMOCOTest.OneMinMaxUniformExpectedIterationsChecks
+import ECRuntimeMOCOTest.CauchyTournamentSurvivorNonnegativeChecks
+
+/-! Frozen regression type checks retained for all three unchanged promotions. -/

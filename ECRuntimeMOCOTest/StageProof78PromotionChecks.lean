@@ -1,0 +1,6 @@
+import ECRuntimeMOCO.StageProof78Promoted
+import ECRuntimeMOCOTest.StageProof77PromotionChecks
+import ECRuntimeMOCOTest.VVActualCoordinateMarginalChecks
+import ECRuntimeMOCOTest.OneMinMaxExactRuntimeIdentificationChecks
+import ECRuntimeMOCOTest.CauchyTournamentOpponentSamplingChecks
+/-! All original frozen theorem-type checks remain imported unchanged. -/

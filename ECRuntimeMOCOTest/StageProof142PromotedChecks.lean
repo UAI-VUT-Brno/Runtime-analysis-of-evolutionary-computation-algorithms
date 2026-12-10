@@ -1,0 +1,9 @@
+import ECRuntimeMOCO.StageProof141Promoted
+import ECRuntimeMOCOTest.StageProof141PromotedChecks
+import ECRuntimeMOCOTest.VVActualConditionalFiniteBlockChecks
+import ECRuntimeMOCOTest.LOTZSourceTrajectoryGeometricTailChecks
+import ECRuntimeMOCOTest.OneMinMaxSourceTwoStepAllCylinderChecks
+import ECRuntimeMOCOTest.OneMinMaxSourceFiniteObservedCylinderChecks
+import ECRuntimeMOCOTest.OneMinMaxSourcePathCylinderChecks
+
+/-! Rechecks all individually certified frozen statement files. -/

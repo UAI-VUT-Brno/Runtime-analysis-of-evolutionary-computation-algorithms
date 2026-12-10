@@ -1,0 +1,5 @@
+import ECRuntimeMOCO.StageProof79Promoted
+import ECRuntimeMOCOTest.StageProof78PromotionChecks
+import ECRuntimeMOCOTest.RudolphHomogeneousCoordinateMarginalChecks
+import ECRuntimeMOCOTest.CauchyTournamentUniformOpponentMassChecks
+/-! Frozen checks for both original HPC-certified promoted declarations. -/

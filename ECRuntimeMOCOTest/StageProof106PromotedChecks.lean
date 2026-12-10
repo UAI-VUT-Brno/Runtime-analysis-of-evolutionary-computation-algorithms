@@ -1,0 +1,7 @@
+import ECRuntimeMOCO.StageProof106Promoted
+import ECRuntimeMOCOTest.StageProof104PromotedChecks
+import ECRuntimeMOCOTest.LOTZFirstParetoExplicitQuadraticChecks
+import ECRuntimeMOCOTest.LOTZCanonicalProposalNeighborsChecks
+import ECRuntimeMOCOTest.OneMinMaxProjectedNewWeightProbabilityChecks
+
+/-! Byte-identical Proof105-certified theorem-type tests, imported only. -/

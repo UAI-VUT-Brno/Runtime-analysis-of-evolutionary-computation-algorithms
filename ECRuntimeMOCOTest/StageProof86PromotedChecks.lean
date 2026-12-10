@@ -1,0 +1,9 @@
+import ECRuntimeMOCO.StageProof86Promoted
+import ECRuntimeMOCOTest.StageProof85PromotedChecks
+import ECRuntimeMOCOTest.LOTZOneBitReverseComplementChecks
+import ECRuntimeMOCOTest.LOTZPreParetoCrossObjectiveStableChecks
+import ECRuntimeMOCOTest.OneMinMaxUniformObjectiveEvaluationsChecks
+import ECRuntimeMOCOTest.CauchyTournamentCompleteTieOrderChecks
+
+/-! Exact approved theorem signatures are checked through the original
+candidate tests, with no fresh statement claims. -/

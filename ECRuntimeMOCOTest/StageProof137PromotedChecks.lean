@@ -1,0 +1,6 @@
+import ECRuntimeMOCO.StageProof136Promoted
+import ECRuntimeMOCOTest.StageProof136PromotedChecks
+import ECRuntimeMOCOTest.LOTZSourceUniformRemainingRuntimeChecks
+import ECRuntimeMOCOTest.CauchyTournamentTiedOptimumLossChecks
+
+/-! Rechecks all individually certified frozen statement files. -/
