@@ -17,7 +17,7 @@ are discharged by the separately certified Stage 257 pointwise identity.
 
 /-- Uniformly summing any real-valued function of the number of zero bits
 is exactly its binomially weighted finite sum. -/
-private theorem stage260_sum_by_zeroCount (n : Nat) (f : Nat → Real) :
+theorem stage260_sum_by_zeroCount (n : Nat) (f : Nat → Real) :
     (∑ x : BitString n, f (zeroCount x)) =
       ∑ k ∈ Finset.range (n + 1), (Nat.choose n k : Real) * f k := by
   classical

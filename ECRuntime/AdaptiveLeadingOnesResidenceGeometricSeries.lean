@@ -7,6 +7,10 @@ open scoped BigOperators ENNReal
 namespace ECRuntime
 
 /-!
+Historical checkpoint/design notes follow. Current endpoint extensions and
+local verification are recorded in the P01 theorem-completion roadmap.
+
+
 # Stage 174 pending: adaptive LeadingOnes expected residence bridge
 
 Source direction: Böttcher--Doerr--Neumann (2010), fitness-dependent mutation
@@ -40,5 +44,28 @@ theorem proposed_leadingOnesAdaptive_levelResidenceGeometricSeries
     leadingOnesVisitedLevelMeanResidence] using
     (tsum_leadingOnesLevelStayENNReal_pow_eq_ofReal_meanResidence
       (p := rate i.val) hpos hlt i)
+
+/-- The geometric residence identity includes success probability one;
+strict positivity of the actual hazard replaces an interior-rate restriction. -/
+theorem leadingOnesAdaptive_levelResidenceGeometricSeries_of_pos_exitMass
+    {n : ℕ} (rate : ℕ → ℝ) (i : Fin n)
+    (hp0 : 0 ≤ rate i.val) (hp1 : rate i.val ≤ 1)
+    (hexit : 0 < rate i.val * (1 - rate i.val) ^ i.val) :
+    (∑' t : ℕ, (ENNReal.ofReal (1 - rate i.val * (1 - rate i.val) ^ i.val)) ^ t) =
+      ENNReal.ofReal ((rate i.val * (1 - rate i.val) ^ i.val)⁻¹) := by
+  have hp : 0 < rate i.val := by
+    by_contra h
+    have hz : rate i.val = 0 := le_antisymm (le_of_not_gt h) hp0
+    simp [hz] at hexit
+  by_cases hlt : rate i.val < 1
+  · exact proposed_leadingOnesAdaptive_levelResidenceGeometricSeries rate i hp hlt
+  · have heq : rate i.val = 1 := le_antisymm hp1 (le_of_not_gt hlt)
+    have hi : i.val = 0 := by
+      by_contra h
+      simp [heq, zero_pow h] at hexit
+    rw [ENNReal.tsum_geometric]
+    simp only [heq]
+    norm_num [hi]
+
 
 end ECRuntime
