@@ -174,6 +174,10 @@ Mode 2 — an implementation in Lean
            /review-implementation   contributor's branch -> exact statements, scope,
                             audit, full gate -> ▲ promotion gate -> docs, stage, credit
 
+Maintainers — a branch entering main outside the stage workflow
+           /review-merge     local branch -> diff, full gate, baseline, auditors per paper
+                            -> ▲ merge gate -> local merge, repository history entry
+
 Any time:  /lean-validate <file>    one module: elaboration, axioms, docs, reachability
 ```
 

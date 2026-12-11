@@ -201,8 +201,10 @@ not been audited against the papers.
 
 Content:
 
-- 47 new modules (593 in the root library, up from 547), all registered as public
-  facades in `scripts/audit.lean` (19 in `facades`, 28 in `mergedPublicFacades`).
+- 46 new modules (593 in the root library, up from 547). `scripts/audit.lean` registers
+  47 further public facades (19 in `facades`, 28 in `mergedPublicFacades`): 45 of the
+  new modules plus the existing `GenericDriftLowerFiniteHorizonResearch` and
+  `WittMutationRuntimeTail`. The new `IndependentBitFactorialMoment` is not a facade.
   Principal families: fixed-target LeadingOnes/OneMax laws (standard, resampling,
   shifted and fast mutation), full-history fitness-level and drift bounds, the
   `(μ+1)` population kernel, graph-connectivity (MST) mutation, the history-mutation
@@ -250,6 +252,77 @@ Deliberately deferred: statement approval for the new theorems; an adversarial a
 the new statements against Böttcher–Doerr–Neumann (2010), Buzdalov et al. (2020) and
 Witt (2013), including the rewritten P01, P07 and P10 coverage rows; entries in
 `ECRuntimeTest/NonVacuity.lean` (the P-modules' own witnesses were not reviewed);
-the facade index's classification, which files the 47 new facades as "original" or
+the facade index's classification, which files the 47 newly registered facades as "original" or
 "from the 547-module merge" because it follows the two `audit.lean` lists; and the
 facade and pin counts in `CLAUDE.md`, which predate this merge.
+
+Correction: the merge commit message of `b341ec8` and the first version of this entry
+said the branch adds 47 modules. It adds 46; 47 is the number of newly registered
+facades.
+
+## P01/P07/P10 continuation — audit and documentation correction (11 December 2026)
+
+Three read-only `lean-auditor` reviews, one per paper, checked the merged statements
+against the claims in `docs/current/`. Compilation and axioms were taken from the gate
+above. No paper text is on file — the roadmap files quote no numbered result of any of
+the three papers — so fidelity to the papers themselves could not be checked.
+
+**Mathematics.** No defect was found in the statements read. Checked and found sound:
+
+- P01: the exact fixed-rate and adaptive means, the `e/4` limit and the finite bounds
+  `e(n²∓n)/4`, optimality over all stationary score-dependent schedules, and the
+  `…_of_pos_exitMass` generalizations with the old statements preserved.
+- P07: full-history conditioning built on Mathlib's conditional expectation, filtrations
+  and hitting times, so the Lemma-9 rule holds; T1, T3–T6, T8, T10, T11, T13, T14, T16
+  and C1 match their table rows.
+- P10: the trajectory is an Ionescu–Tulcea construction, with the avoidance recursion
+  proved rather than assumed; C6.6 at fixed scale in both directions; leading-order
+  optimality of `p = 1/n`.
+- The witnesses in the three pin modules instantiate the cited theorems nontrivially,
+  with strictly positive lower bounds where it matters. P07's pin module was sampled
+  (about 15 witnesses), and the 10,000-line `GraphConnectivityMutation` was read only
+  at its definitions and headline theorems.
+
+Low-severity statement observations, left as they are: two P01 score-fiber runtime
+theorems require a positive exit hazard at levels a run never visits; P07's T7
+"evaluation" bound is the iteration bound plus `μ`; P07's T9 theorems assume a bound
+`habs` on the conditional step size.
+
+**Documentation.** The merged pages and coverage rows claimed more than is approved or
+recorded. Corrected in this change:
+
+- `docs/current/README.md`: the P01, P07 and P10 rows had replaced their estimates with
+  "verified within stated domains", outside the three-level status vocabulary. They
+  return to the 26 October estimates (~85%, ~40%, ~35%), and the merged counterparts
+  are listed as unapproved and not counted. The P10 row also contradicted its paper page.
+- The three paper pages: the pre-merge certified lists, dropped by the rewrite, are
+  restored. The merged content moves to a separate section, "Unapproved counterparts,
+  merged 11 December 2026 (not counted)", which says that source numbering is the
+  branch author's attribution.
+- Claimed errors in the papers become reports pending evidence: P01's 16/16.1% and
+  `0.77201` figures; the T2, T12 and unrestricted-T15 counterexamples, which the pages
+  called "recorded" though no construction exists in the repository; and the "printed
+  proof needs repair" remark on C4.3, whose failing step is not recorded.
+- P01: `leadingOnes_fixedRate_unique_optimum` is described as stated (a global
+  minimizer that is the unique stationary root in `(1,2)`), and the attribution of the
+  finite enclosure to source Theorems 5–6 is marked unsettled, as its doc comment says.
+- P07: the MST `m ≥ 2` claim now cites the `m ≥ 2` optimum-tree theorems; the threshold
+  theorems need `m ≥ 4`. T7 and T9 qualifications added. The roadmap pointer to the
+  "not yet verified" families resolves again.
+- P10: "no remaining principal mathematical gap" removed; the T6.2 comparator is named
+  with `historyMutationAvoidance_minimumCountPolicy`.
+- `frontier.toml`: the B1, B2, A2, A3 and M4 notes say that unapproved counterparts
+  exist and that the next step is statement approval, so that `/stage` does not redo
+  them. Statuses are unchanged.
+- `CLAUDE.md`: the linear-function item now records `onePlusOne_affine_normalization`
+  (all-nonzero weights only; older results not transferred); the facade and pin counts
+  are updated (200 facades, 65 with a pinned theorem, 54 fully pinned).
+
+The skill `/review-merge` (`.claude/skills/review-merge/`) records the procedure of this
+merge for the next one, and stops at a merge gate for the maintainer.
+
+Still open, and not this repository's to close without the papers or the maintainer:
+verbatim quotations of the three papers in `docs/roadmap/papers/`; the T2, T12 and T15
+constructions and the C4.3 failing step, from the branch author; statement approval;
+P07 coverage beyond the sampled witnesses; `NonVacuity.lean` entries; and the facade
+index's origin classification.

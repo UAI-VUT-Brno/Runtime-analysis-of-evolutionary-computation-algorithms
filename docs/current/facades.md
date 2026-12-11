@@ -18,7 +18,7 @@ The 200 public facade modules from which `scripts/audit.lean` measures reachabil
 | `AdaptiveLeadingOnesBoundaryFlipConjugacy` | merged |  |  | 1 | 0 | Prior to reaching coordinate `i`, the adaptive LeadingOnes transition kernel is conjugate under flipping that coordinate, for any rate schedule. |
 | `AdaptiveLeadingOnesConstantScheduleRuntime` | merged |  | P01 | 1 | 0 | For constant mutation rate `p`, the genuine adaptive-kernel Bellman runtime average coincides with the exact fixed-rate LeadingOnes formula. |
 | `AdaptiveLeadingOnesExactSkipTrajectoryParity` | merged |  | P01 | 1 | 0 | Uniformly averaged exact-first-crossing trajectory probability equals the finite-history skip probability at the same time and boundary. |
-| `AdaptiveLeadingOnesExactUniformRuntime` | merged |  |  | 4 | 1 | The genuine uniform-initialization mean hitting time of the adaptive (1+1)-EA, defined from its infinite trajectory measure. |
+| `AdaptiveLeadingOnesExactUniformRuntime` | merged | [boettcher-doerr-neumann-2010](papers/boettcher-doerr-neumann-2010.md) |  | 4 | 1 | The genuine uniform-initialization mean hitting time of the adaptive (1+1)-EA, defined from its infinite trajectory measure. |
 | `AdaptiveLeadingOnesExitExponentialEnvelope` | merged |  |  | 1 | 0 | An exponential majorant for the adaptive LeadingOnes exit mass. |
 | `AdaptiveLeadingOnesFiniteRenewalSolution` | merged |  | P01 | 1 | 0 | Actual real-weight finite-trajectory occupation mass at exact level `i`. |
 | `AdaptiveLeadingOnesFirstVisitFiniteMarginalBridge` | merged |  | P01 | 1 | 0 | A positive-time first visit has exactly the finite below-to-exact path mass, even though the two infinite-path events need not coincide pointwise outside the... |
@@ -88,14 +88,14 @@ The 200 public facade modules from which `scripts/audit.lean` measures reachabil
 | `HistoryMutationSourceAsymptotics` | merged | [witt-2013](papers/witt-2013.md) |  | 6 | 6 | Source Theorem6.5's leading-order lower bound for the genuine initialized Algorithm2 query index, uniform over rates, history policies, targets and a fixed p... |
 | `HistoryMutationSurvivalComparison` | original |  | P10 | 6 | 6 | Finite layer-cake identity at a bounded natural count. |
 | `HistoryMutationTrajectory` | original |  | P10 | 5 | 5 | Reindex a natural-time prefix as the repository's finite history. |
-| `HistoryMutationUniformInitialization` | original |  | P10 | 2 | 2 | Always mutate a minimum-count previously queried point. |
+| `HistoryMutationUniformInitialization` | original | [witt-2013](papers/witt-2013.md) | P10 | 2 | 2 | Always mutate a minimum-count previously queried point. |
 | `HistorySelectedMutationCDF` | original |  | P10 | 3 | 3 | A probability law over parent indices for every nonempty ordered history. |
 | `IndependentBitCountStochasticOrder` | original | [witt-2013](papers/witt-2013.md) | P10 | 1 | 1 | Partition all masks into pairs differing only at one fixed coordinate. |
 | `IndependentBitMaskShell` | merged |  |  | 1 | 1 | Actual independent-bit joint flip shells on a coordinate block and its complement. |
 | `JumpEscapeOptimalRate` | merged | [doerr-et-al-2017](papers/doerr-et-al-2017.md) |  | 1 | 1 | Conditional escape probability p^k(1-p)^(n-k) is maximal at k/n. |
 | `JumpPlateauEscape` | merged | [doerr-et-al-2017](papers/doerr-et-al-2017.md) |  | 4 | 3 | A standard maximization Jump_k objective with the local optimum layer zeroCount=k, the valley 0<zeroCount<k, and the unique all-ones optimum. |
 | `LeadingOnesBoundaryInfimumBridge` | merged |  | P01 | 1 | 0 | Conditional boundary infimum statement, with the precise finite-cost limit as a hypothesis. |
-| `LeadingOnesBoundaryRuntimeInfimum` | merged |  | P01 | 1 | 1 | For positive dimension the optimal reference-schedule uniform runtime approaches the positive-level sum plus the unattained level-zero half. |
+| `LeadingOnesBoundaryRuntimeInfimum` | merged | [boettcher-doerr-neumann-2010](papers/boettcher-doerr-neumann-2010.md) | P01 | 1 | 1 | For positive dimension the optimal reference-schedule uniform runtime approaches the positive-level sum plus the unattained level-zero half. |
 | `LeadingOnesCrossBaseGlobalDominance` | merged |  | P01 | 1 | 0 | The reference schedule at a larger level-zero rate beats any interior schedule at the smaller prescribed level-zero rate. |
 | `LeadingOnesFiniteStationaryRate` | merged | [boettcher-doerr-neumann-2010](papers/boettcher-doerr-neumann-2010.md) |  | 5 | 5 | Every dimension at least two has an interior stationary fixed mutation rate between 1/n and 2/n for the exact finite mean. |
 | `LeadingOnesFirstVisitBelowEquivalence` | merged |  | P01 | 1 | 0 | Along a score-monotone LeadingOnes trajectory, first visiting exact level `i` at `t+1` is equivalent to entering from a strictly lower level. |
@@ -117,7 +117,7 @@ The 200 public facade modules from which `scripts/audit.lean` measures reachabil
 | `LeadingOnesReferencePositiveRateIndependentBase` | merged |  | P01 | 1 | 0 | Every strictly positive reference level has the same exit-optimal rate, independently of the reference schedule's initial mutation parameter. |
 | `LeadingOnesReferenceZeroExitStrict` | merged |  | P01 | 1 | 0 | Increasing the reference rate strictly increases its level-zero exit mass. |
 | `LeadingOnesStrictLevelExitOptimality` | merged |  | P01 | 1 | 0 | Every nonoptimal positive-level rate has strictly smaller exit mass. |
-| `LeadingOnesStrictPositivePolicyOptimality` | merged |  | P01 | 1 | 1 | At fixed level-zero rate, equality of genuine uniform runtime forces all positive-level mutation rates to be locally optimal. |
+| `LeadingOnesStrictPositivePolicyOptimality` | merged | [boettcher-doerr-neumann-2010](papers/boettcher-doerr-neumann-2010.md) | P01 | 1 | 1 | At fixed level-zero rate, equality of genuine uniform runtime forces all positive-level mutation rates to be locally optimal. |
 | `LeadingOnesUnaryEntryResidence` | original |  | P07 | 5 | 5 | The LeadingOnes exit mask is exactly the minimum-flipped-coordinate event. |
 | `LeadingOnesUnaryOccupation` | original | [buzdalov-et-al-2020](papers/buzdalov-et-al-2020.md) | P07 | 4 | 4 | Actual elitist mutation never increases the LeadingOnes deficit on support. |
 | `LeadingOnesUniqueOptimalPolicyConditional` | merged |  | P01 | 1 | 0 | Equality of the exit probabilities forces the optimal positive-level rate. |
@@ -128,7 +128,7 @@ The 200 public facade modules from which `scripts/audit.lean` measures reachabil
 | `OneMaxEAGeometricTargetSurvival` | merged |  | P07 | 1 | 0 | If the parent has not reached the OneMax target, surviving `t` rounds has probability at least the event of making no flips in all `t` rounds. |
 | `OneMaxEAIndependentBitMeanRadiusRuntimeLower` | merged |  | P07 | 1 | 0 | From a nonoptimal state, independent-bit mutation with 0 < p ≤ 1 requires at least d/(n*p) expected iterations to optimize OneMax. |
 | `OneMaxEAThresholdAdmissibleCorrection` | merged |  |  | 2 | 0 | Stage 281's valid zero-count target set. |
-| `OneMaxEAThresholdRuntimeLower` | merged |  | P07 | 1 | 1 | For p>0, reaching at most k zeros from d>k zeros takes at least (d-k)/(n*p) iterations in extended expected runtime. |
+| `OneMaxEAThresholdRuntimeLower` | merged | [buzdalov-et-al-2020](papers/buzdalov-et-al-2020.md) | P07 | 1 | 1 | For p>0, reaching at most k zeros from d>k zeros takes at least (d-k)/(n*p) iterations in extended expected runtime. |
 | `OneMaxEAWeightedFiniteHorizonTarget` | merged |  | P07 | 1 | 0 | For admissible bit-mutation rates, enlargement of the OneMax target weakly decreases every nonnegative-weighted finite-horizon runtime. |
 | `OneMaxEAWeightedTargetRuntime` | merged |  | P07 | 1 | 0 | Weighted fixed-target dominance for the genuine OneMax (1+1)-EA. |
 | `OneMaxEAZeroDriftRuntimeLower` | merged |  | P07 | 1 | 0 | Expected time to reach the OneMax optimum is at least the initial zero count divided by the maximal n*p expected progress per iteration. |
@@ -209,11 +209,11 @@ The 200 public facade modules from which `scripts/audit.lean` measures reachabil
 | `UniformFixedTargetGeometricTail` | merged |  |  | 1 | 0 | Below the threshold, elitist selection reaches the threshold exactly when the uniformly generated offspring lies in the superlevel set. |
 | `WeightedRuntimeTargetMonotonicity` | merged |  | P07 | 1 | 0 | Enlarging a target weakly decreases weighted extended runtime. |
 | `WittAllFixedScaleUpper` | original | [witt-2013](papers/witt-2013.md) | P10 | 6 | 6 | Every fixed positive mutation scale has the sharp upper runtime coefficient, uniformly over initial states and positive nonincreasing linear weights. |
-| `WittMutationLogThreeRuntime` | original |  |  | 12 | 6 | On the full log-three interval the Witt potential is uniformly bounded by `3 n`. |
+| `WittMutationLogThreeRuntime` | original | [witt-2013](papers/witt-2013.md) |  | 12 | 6 | On the full log-three interval the Witt potential is uniformly bounded by `3 n`. |
 | `WittMutationRuntimeTail` | original | [witt-2013](papers/witt-2013.md) |  | 8 | 4 | Infinite trajectory law of the `(1+1)` EA with scaled mutation rate `p=c/n` on an arbitrary linear objective, restricted to the currently verified regime. |
 | `WittMutationSharpRuntimeAsymptotics` | original |  |  | 5 | 0 | The exact-rate Stage-50 runtime envelope normalized by `n log n`. |
-| `WittStandardRuntimeAsymptotics` | original | [doerr-johannsen-winzen-2012](papers/doerr-johannsen-winzen-2012.md), [droste-jansen-wegener-2002](papers/droste-jansen-wegener-2002.md) |  | 6 | 3 | Leading `e n log n` term in the sharp standard-rate linear-runtime bound. |
-| `WittStandardRuntimeTail` | original |  |  | 2 | 1 | The sharp Witt drift rate lies in `[0,1]` for the dimensions used by the theorem. |
+| `WittStandardRuntimeAsymptotics` | original | [doerr-johannsen-winzen-2012](papers/doerr-johannsen-winzen-2012.md), [droste-jansen-wegener-2002](papers/droste-jansen-wegener-2002.md), [witt-2013](papers/witt-2013.md) |  | 6 | 3 | Leading `e n log n` term in the sharp standard-rate linear-runtime bound. |
+| `WittStandardRuntimeTail` | original | [witt-2013](papers/witt-2013.md) |  | 2 | 1 | The sharp Witt drift rate lies in `[0,1]` for the dimensions used by the theorem. |
 
 ## Theorems by facade
 

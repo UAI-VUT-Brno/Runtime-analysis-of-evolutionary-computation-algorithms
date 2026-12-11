@@ -124,7 +124,7 @@ doi = "10.1017/S0963548312000600"
 goal = "extend p = c/n from c <= log 3 to all fixed c > 0, sharp factor e^c/c"
 new_framework = "none"
 status = "open"
-note = "obstacle is the finite drift certificate outside C3, not the semantics"
+note = "obstacle is the finite drift certificate outside C3, not the semantics. The 11 December 2026 continuation merge added an unapproved counterpart for affine objectives with all-nonzero weights (onePlusOne_nonzeroAffine_runtimeSup_eventually_le_sharpUpper; docs/current/papers/witt-2013.md): the next step is statement approval against source quotations, not new proofs"
 
 [[target]]
 id = "A3"
@@ -134,6 +134,7 @@ doi = "10.1017/S0963548312000600"
 goal = "matching lower bound and optimality of c = 1"
 new_framework = "process-level lower-bound theorem"
 status = "open"
+note = "the 11 December 2026 continuation merge added unapproved counterparts (onePlusOne_nonzeroAffine_fixedScale_eventual_uniformMeanLower, onePlusOne_nonzeroAffine_uniformRate_eventual_optimalMeanLower; docs/current/papers/witt-2013.md): the next step is statement approval against source quotations, not new proofs"
 
 [[target]]
 id = "A4"
@@ -189,7 +190,7 @@ paper = "Boettcher, Doerr & Neumann (2010)"
 goal = "optimal static LeadingOnes rate p ~ 1.59/n, runtime ~ 0.77 n^2"
 new_framework = "none (real asymptotic optimization)"
 status = "merged"
-note = "LeadingOnesOptimalRate: E[T]/n^2 -> (e^c-1)/(2c^2) for p = c/n, and a unique optimal c in (1,2) with (2-c)e^c = 2, minimal over all c > 0. The decimals 1.59 and 0.77 are not certified as numerical enclosures"
+note = "LeadingOnesOptimalRate: E[T]/n^2 -> (e^c-1)/(2c^2) for p = c/n, and a unique optimal c in (1,2) with (2-c)e^c = 2, minimal over all c > 0. The decimals 1.59 and 0.77 are not certified as numerical enclosures. The 11 December 2026 continuation merge added unapproved counterparts (finite-n optimum and limits, rounding 1.5936 / 0.77207; docs/current/papers/boettcher-doerr-neumann-2010.md): the next step is statement approval against source quotations, not new proofs"
 
 [[target]]
 id = "B2"
@@ -198,7 +199,7 @@ paper = "Boettcher, Doerr & Neumann (2010), second target"
 goal = "fitness-dependent adaptive rate, ~ 0.68 n^2"
 new_framework = "state-dependent mutation kernel"
 status = "open"
-note = "partly merged: exact adaptive runtime and the optimal schedule p_i = 1/(i+1) (docs/current/papers/boettcher-doerr-neumann-2010.md). Remaining: the asymptotic E[T_opt]/n^2 -> ~0.68 and its comparison with B1"
+note = "partly merged: exact adaptive runtime and the optimal schedule p_i = 1/(i+1) (docs/current/papers/boettcher-doerr-neumann-2010.md). Remaining: the asymptotic E[T_opt]/n^2 -> ~0.68 and its comparison with B1. The 11 December 2026 continuation merge added unapproved counterparts for both (limit e/4, eventual strict improvement over every fixed scale): the next step is statement approval against source quotations, not new proofs"
 
 [[target]]
 id = "B4"
@@ -321,7 +322,7 @@ arxiv = "2004.09613"
 goal = "Theorems 4 and 5 across all operators, initializations, mutation rates and parameter ranges"
 new_framework = "unassessed"
 status = "open"
-note = "the RLS/OneMax and fixed-rate uniform-start LeadingOnes subcases are merged"
+note = "the RLS/OneMax and fixed-rate uniform-start LeadingOnes subcases are merged. The 11 December 2026 continuation merge added unapproved counterparts for T4 and T5 across several operators and for most other P07 families (docs/current/papers/buzdalov-et-al-2020.md): the next step is statement approval against source quotations, not new proofs"
 
 [[target]]
 id = "M5"

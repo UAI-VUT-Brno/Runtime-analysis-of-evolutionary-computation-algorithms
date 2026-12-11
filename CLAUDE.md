@@ -162,8 +162,10 @@ on the one file while iterating, not `lake build`.
   starts citing a new theorem, pin it here in the same change; `docs_index.ps1 -Check`
   fails otherwise.
 
-Coverage gap: of the 147 merged public facades, only the 14 whose theorems the paper
-audit cites are pinned, and none of the merged theorems has a non-vacuity witness yet.
+Coverage gap (11 December 2026): of the 200 public facades, 65 have at least one pinned
+theorem and 54 have all of them pinned. The P01/P07/P10 pin modules carry concrete
+witnesses for the theorems they pin; `NonVacuity.lean` has no entries for the merged
+theorems.
 
 **Pins are generated from real compiler output, never hand-written.** To regenerate after
 a deliberate statement change, capture `#print axioms` / `#check @thm` output and paste it
@@ -201,6 +203,7 @@ developer's profile.
 | `/stage` | mode 2, author: runs one stage end to end, with two human gates |
 | `/review-statement` | mode 2, review: a contributor's Statement proposal issue; gate: statement approval |
 | `/review-implementation` | mode 2, review: a contributor's Lean pull request; gate: promotion |
+| `/review-merge` | a maintainer branch entering `main` outside the stage workflow; gate: merge |
 | `/lean-validate` | checks one module, then interprets the findings |
 | `lean-architect` | statements only, never proofs |
 | `lean-prover` | discharges `sorry` against frozen statements |
@@ -269,6 +272,10 @@ ASCII spelling in some modules is legacy, not the convention.
   `scripts/audit.lean` as `orphanAllowlist` pending a decision to discharge or delete.
   That list may shrink, never grow. It held 16 modules until the 547-module merge
   made 15 of them reachable.
-- Linear-function results assume `NonincreasingLinearWeights`. The WLOG reduction from
-  arbitrary positive weights to sorted ones is **not** formalized. Do not state results
-  as holding for all linear functions.
+- Linear-function results assume `NonincreasingLinearWeights`, except the P10
+  `onePlusOne_nonzeroAffine_*` theorems merged on 11 December 2026 (statements not yet
+  approved). These use `onePlusOne_affine_normalization`, which reduces an affine
+  objective whose weights are **all nonzero**, of any sign, to positive sorted weights at
+  the level of the `(1+1)` transition kernel. Older results are not transferred by it,
+  and weights with a zero coordinate are not covered. Do not state results as holding
+  for all linear functions.

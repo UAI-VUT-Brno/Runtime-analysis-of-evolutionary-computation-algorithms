@@ -125,30 +125,35 @@ integral, and a bounded finite-horizon expectation are **not interchangeable
 without a certified bridge**. An iteration count can also differ from a
 fitness-evaluation count by initialization or algorithm conventions.
 
-### Selected-paper coverage update, 7 December 2026
+### Unapproved counterparts for P01, P07 and P10 (merged 11 December 2026)
 
-P01's corrected principal chain, P07's corrected/qualified families and P10's
-scoped principal inventory are described in their updated paper pages. Their
-statement/witness and transitive axiom checks are in the corresponding
-`P01`, `P07` and `P10` `StatementPins.lean`/`AxiomAudit.lean` modules.
-Other paper rows and the historical checkpoint above are retained. The estimates
-are not whole-paper completion claims or percentages of remaining proof effort.
+The P01/P07/P10 continuation merge (see
+[`history/repository.md`](../history/repository.md)) added Lean counterparts for many
+more results of these three papers. They compile in the gate-green library, depend
+only on the standard axioms, and have statement pins and witnesses in the `P01`,
+`P07` and `P10` `StatementPins.lean`/`AxiomAudit.lean` modules. Their statements
+have **no recorded maintainer approval**, and no quotation of the papers is on file
+to check them against. Until both exist, the estimates in the table below are those
+of 26 October 2026 and **do not count these counterparts**; the paper pages list them
+separately, marked as unapproved. An adversarial audit on 11 December 2026 found no
+mathematical defect in the statements it read; its documentation findings are
+recorded in the history entry.
 
 ### Coverage at a glance
 
 | ID | Publication | Approximate headline-family coverage | Crucial qualification |
 |---|---|---:|---|
-| [P01](papers/boettcher-doerr-neumann-2010.md) | [Böttcher, Doerr, Neumann (2010), *Optimal Fixed and Adaptive Mutation Rates for the LeadingOnes Problem*](https://doi.org/10.1007/978-3-642-15844-5_1) | **audited corrected principal chain verified within stated domains** | Actual finite optimal-rate/cost limits and source precision correction verified; literal printed arithmetic/rounding and domain qualifications retained |
+| [P01](papers/boettcher-doerr-neumann-2010.md) | [Böttcher, Doerr, Neumann (2010), *Optimal Fixed and Adaptive Mutation Rates for the LeadingOnes Problem*](https://doi.org/10.1007/978-3-642-15844-5_1) | **~85%** | Fixed and genuine adaptive exact means and optimality are certified. Unapproved merged counterparts (not counted): the finite-dimensional optimal fixed rate and its limits, the adaptive `e/4 ≈ 0.68` asymptotic, and the score-fiber recurrence |
 | [P02](papers/doerr-doerr-2013.md) | [Doerr, Doerr (2013), *Collecting Coupons with Random Initial Stake*](https://arxiv.org/abs/1308.6384) | **~95% of headline claims** | Both numbered headline theorems have direct certified counterparts; not every paper-specific auxiliary inequality is audited |
 | [P02b](papers/doerr-doerr-2016.md) | [Doerr, Doerr (2016), *The Impact of Random Initialization on the Runtime of Randomized Search Heuristics*](https://doi.org/10.1007/s00453-015-0019-5) | **~25%** | Primarily the RLS/OneMax subcase; not the broader `(1+1)`-EA or LeadingOnes comparison families |
 | [P03](papers/he-yao-2001.md) | [He, Yao (2001), *Drift Analysis and Average Time Complexity of Evolutionary Algorithms*](https://doi.org/10.1016/S0004-3702(01)00058-3) | **~20%** | Finite-state additive-drift upper-bound specialization |
 | [P04](papers/doerr-johannsen-winzen-2012.md) | [Doerr, Johannsen, Winzen (2012), *Multiplicative Drift Analysis*](https://arxiv.org/abs/1101.0776) | **~30%** | Multiplicative-drift bound and selected linear-function consequences, not all applications and matching lower bounds |
 | [P05](papers/lehre-witt-2014.md) | [Lehre, Witt (2014), *General Drift Analysis with Tail Bounds*](https://arxiv.org/abs/1307.2559) | **~15%** | Specialized drift/tail bounds, not the general variable-drift two-sided theorem |
 | [P06](papers/doerr-2019.md) | [Doerr (2019), *Analyzing Randomized Search Heuristics via Stochastic Domination*](https://doi.org/10.1016/j.tcs.2018.09.024) | **~35%** | Geometric-waiting and coupling domination, not the universal mutation-based comparison or all applications |
-| [P07](papers/buzdalov-et-al-2020.md) | [Buzdalov, Doerr, Doerr, Vinokurov (2020/2022), *Fixed-Target Runtime Analysis*](https://arxiv.org/abs/2004.09613) | **qualified principal counterparts and actual MST subcases verified within stated domains** | BOTH standard independent-bit and zero-to-two integer initial-tree k0 physical families verified,all m>=2;general positive-k literal tree queries remain open |
+| [P07](papers/buzdalov-et-al-2020.md) | [Buzdalov, Doerr, Doerr, Vinokurov (2020/2022), *Fixed-Target Runtime Analysis*](https://arxiv.org/abs/2004.09613) | **~40%** | Exact harmonic lemma and specified RLS/LeadingOnes subcases are certified. Unapproved merged counterparts (not counted): T1 and T3 in corrected form, T8–T11, T13 and C1 under full-history drift hypotheses, T4–T7, T14, T16 and MST subcases. T2, T12 and unrestricted T15 are open |
 | [P08](papers/jansen-zarges-2014.md) | [Jansen, Zarges (2014), *Performance Analysis of Randomised Search Heuristics Operating with a Fixed Budget*](https://doi.org/10.1016/j.tcs.2013.06.007) | **~20%** | Exact RLS/OneMax-type fixed-budget expectation only |
 | [P09](papers/doerr-et-al-2017.md) | [Doerr, Le, Makhmara, Nguyen (2017), *Fast Genetic Algorithms*](https://arxiv.org/abs/1703.03334) | **~20%** | Jump plateau escape and optimal fixed escape rate; no heavy-tailed full-runtime theorem |
-| [P10](papers/witt-2013.md) | [Witt (2013), *Tight Bounds on the Optimization Time of a Randomized Search Heuristic on Linear Functions*](https://doi.org/10.1017/S0963548312000600) | **explicit-history-policy T6.2, T6.5 and fixed-scale C6.6 verified within stated domains** | Off-scale C6.6, general-rate/probability claims and upper normalization remain open |
+| [P10](papers/witt-2013.md) | [Witt (2013), *Tight Bounds on the Optimization Time of a Randomized Search Heuristic on Linear Functions*](https://doi.org/10.1017/S0963548312000600) | **~35%** | Sharp standard-rate upper and restricted scaled-rate tails are certified. Unapproved merged counterparts (not counted), for affine objectives with all-nonzero weights: T4.1, C4.2, C4.3, T5.1, L6.1, T6.2–T6.5, C6.6 and L6.7 |
 | [P11](papers/doerr-janett-lengler-2024.md) | [Doerr, Janett, Lengler (2024), *Tight Runtime Bounds for Static Unary Unbiased Evolutionary Algorithms on Linear Functions*](https://doi.org/10.1007/s00453-024-01258-9) | **~20% supporting/special cases; 0% of two unrestricted headline bounds** | Moment, coordinate-marginal and conditional upper-bound infrastructure, not the general sharp upper and lower results |
 | [P12](papers/droste-jansen-wegener-2002.md) | [Droste, Jansen, Wegener (2002), *On the Analysis of the (1+1) Evolutionary Algorithm*](https://doi.org/10.1016/S0304-3975(01)00182-7) | **~15% by overlapping consequence** | Positive-linear `O(n log n)` follows from later certified bounds; most original lower/hardness results are open |
 
