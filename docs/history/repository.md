@@ -184,3 +184,72 @@ The merge certified results outside the stage workflow; [`docs/current/papers/`]
 - **Priority A, ingredient 10** is closed under `NonincreasingLinearWeights`: `StaticUnaryUnbiasedEventWeightedRightLoss`, `StaticUnaryUnbiasedPivotDrift`, `StaticUnaryUnbiasedGlobalDrift`, `StaticUnaryUnbiasedCorrectedRuntime` and `StaticUnaryUnbiasedSharpMomentUpper`. The sharp upper envelope needs a uniform factorial-moment ratio bound; no mean-only estimate and no lower bound are claimed.
 - **LeadingOnes:** the optimal static rate (frontier B1) is certified as an exact characterization; the adaptive exact runtime and optimal schedule are certified, while the `~0.68 n²` asymptotic of B2 is not.
 - **New lines** not planned here: the random-initial-stake coupon collector and RLS on monotone functions, fixed-target and fixed-budget RLS results, Jump plateau escape, and OneMax lower bounds. Their open headline results are frontier Tier M.
+
+## P01/P07/P10 continuation merge — full gate green (11 December 2026)
+
+Branch `P01,P07,P10-continuation`, a single commit `01682f3` ("Continuation on
+P01,P07,P10", Jakub Kudela, 10 December 2026), was fast-forwarded onto `main` at
+`a0e34dc`. Like the 547-module merge it entered outside the stage workflow: this file
+has no candidate, fix or promotion entries for it, **no stage numbers were assigned**,
+and stages on `main` still resume at 461. Stage numbers in the merged modules' doc
+comments are the branch author's own labels.
+
+**Statements: no recorded approval.** No maintainer approved the new statements before
+the merge, and none is recorded here. The branch's own coverage wording in
+`docs/current/` ("verified within stated domains") is the author's assessment and has
+not been audited against the papers.
+
+Content:
+
+- 47 new modules (593 in the root library, up from 547), all registered as public
+  facades in `scripts/audit.lean` (19 in `facades`, 28 in `mergedPublicFacades`).
+  Principal families: fixed-target LeadingOnes/OneMax laws (standard, resampling,
+  shifted and fast mutation), full-history fitness-level and drift bounds, the
+  `(μ+1)` population kernel, graph-connectivity (MST) mutation, the history-mutation
+  chain for Witt (2013), and adaptive LeadingOnes asymptotics.
+- 18 existing modules modified. Where a promoted theorem was generalized (interior
+  schedule `0 < rate j < 1` replaced by admissibility plus positive exit mass), the
+  generalization carries a new name (`…_of_pos_exitMass`) and the previous statement is
+  kept as a wrapper with an unchanged type; the existing statement pins pass. Four
+  `private` helpers became public: `leadingOnes_uniform_formula_geometric`,
+  `oneMaxUnary_progress_mass_lower_bound`, `stage260_sum_by_zeroCount` and
+  `adaptiveFirstCrossing_fixedInitial_tsum_one` (the last also gained the `hexit`
+  hypothesis).
+- Tests: `ECRuntimeTest/P01`, `P07` and `P10` `StatementPins.lean` / `AxiomAudit.lean`,
+  imported from `ECRuntimeTest.lean`. They compile, so their expected messages match the
+  current elaborated types; that they were generated from compiler output rather than
+  written by hand is the author's statement, not checked here.
+- `scripts/audit.lean`: `isGenerated` additionally treats `ctorIdx`, `congr_simp` and
+  `*.mk.inj` as compiler-generated. This removes exactly 60 doc-comment warnings
+  (54 `congr_simp`, 3 `ctorIdx`, 3 `mk.inj`) and no warning on a written declaration.
+- No `sorry`, `axiom`, `native_decide`, `admit` or `set_option` in the added lines.
+
+Verification. The first run (`verify.ps1 -Stage merge-p01-p07-p10`) failed `hygiene`
+only: the gate runs `audit.lean` before the build, and the branch's modules were not yet
+compiled (`unknown module prefix 'ECRuntime'`); every other gate passed. The second run,
+`verify.ps1 -Stage merge-p01-p07-p10-r2` at `01682f3`:
+
+```
+root_aggregator=0  hygiene=0  cache_get=0  focused_build=0  full_build=0
+test_build=0  diagnostics_clean=0  graphs=0  export=0  overall=0
+```
+
+- The full build (9249 jobs) and the test build (9065 jobs) have zero `error:` and
+  zero `warning:` lines. `focused_build` used `ECRuntime.WittAllFixedScaleUpper`.
+- `scripts/audit.lean strict`: 3231 declarations, 0 errors, 229 warnings — 220 missing
+  doc comments, 8 unused signature binders, the one grandfathered orphan. None is new
+  relative to the previous `.github/audit-baseline.txt`.
+- `docs_index.ps1 -Check` passed.
+
+The follow-up commit regenerates the artifacts the branch did not: `docs/current/graphs/`
+(593 modules, 3807 proof edges), `docs/current/facades.md` (200 facades, up from 153) and
+`.github/audit-baseline.txt` (229 entries, down from 289: exactly the 60 above removed,
+none added).
+
+Deliberately deferred: statement approval for the new theorems; an adversarial audit of
+the new statements against Böttcher–Doerr–Neumann (2010), Buzdalov et al. (2020) and
+Witt (2013), including the rewritten P01, P07 and P10 coverage rows; entries in
+`ECRuntimeTest/NonVacuity.lean` (the P-modules' own witnesses were not reviewed);
+the facade index's classification, which files the 47 new facades as "original" or
+"from the 547-module merge" because it follows the two `audit.lean` lists; and the
+facade and pin counts in `CLAUDE.md`, which predate this merge.
