@@ -273,8 +273,8 @@ ASCII spelling in some modules is legacy, not the convention.
   That list may shrink, never grow. It held 16 modules until the 547-module merge
   made 15 of them reachable.
 - Linear-function results assume `NonincreasingLinearWeights`, except the P10
-  `onePlusOne_nonzeroAffine_*` theorems merged on 11 December 2026 (statements not yet
-  approved). These use `onePlusOne_affine_normalization`, which reduces an affine
+  `onePlusOne_nonzeroAffine_*` theorems merged on 11 December 2026 (statements approved
+  on 15 December 2026). These use `onePlusOne_affine_normalization`, which reduces an affine
   objective whose weights are **all nonzero**, of any sign, to positive sorted weights at
   the level of the `(1+1)` transition kernel. Older results are not transferred by it,
   and weights with a zero coordinate are not covered. Do not state results as holding

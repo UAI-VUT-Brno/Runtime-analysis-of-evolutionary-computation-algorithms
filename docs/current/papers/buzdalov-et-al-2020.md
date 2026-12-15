@@ -4,7 +4,7 @@ aliases: [P07]
 roadmap: ../../roadmap/papers/buzdalov-et-al-2020.md
 ---
 
-# P07 — Buzdalov, Doerr, Doerr and Vinokurov: fixed targets (~40%)
+# P07 — Buzdalov, Doerr, Doerr and Vinokurov: fixed targets (~60%)
 
 **Verified headline results and subcases**
 
@@ -28,28 +28,28 @@ roadmap: ../../roadmap/papers/buzdalov-et-al-2020.md
 
 **Not yet verified headline families**
 
-- **Full Theorems 4 and 5** across all operators, initialization classes,
-  mutation rates and parameter ranges treated in the source.
-- Paper-wide **generic fixed-target fitness-level bounds**, population/
-  multi-individual cases, and applications outside the certified OneMax/RLS
-  and fixed-rate LeadingOnes subfamilies.
-- Matching **all sharp constants, lower and upper bounds and distributional
-  conclusions** in the source's broad fixed-target analysis.
+- **T2 and T12**: open (see the table below).
+- **T1 and T3 as printed**, and the drift theorems **T8–T11, T13 and C1 under
+  current-state drift**: only corrected or full-history versions are certified.
+- **T5 in the printed all-dimensional convention**, and **unrestricted T15**,
+  including the MST threshold families outside the calibrated ranges.
 
-Unapproved counterparts for many of these families exist (below); until their
-statements are approved, these items stay open.
+## Results merged 11 December 2026 (statements approved 15 December 2026)
 
-## Unapproved counterparts, merged 11 December 2026 (not counted)
+These theorems entered `main` with the P01/P07/P10 continuation merge; their
+statements were approved by Jiri Kovar on 15 December 2026 (see
+[`history/repository.md`](../../history/repository.md)). They compile with the standard
+axioms only and have pins and witnesses in `ECRuntimeTest/P07StatementPins.lean` and
+`ECRuntimeTest/P07AxiomAudit.lean`. The roadmap file quotes no result of the paper, so
+the source numbering T1–T16, C1 is the branch author's. Each retains the hypotheses and
+counting convention of its Lean statement.
 
-These theorems entered `main` with the P01/P07/P10 continuation merge (see
-[`history/repository.md`](../../history/repository.md)). They compile with the
-standard axioms only and have pins and witnesses in
-`ECRuntimeTest/P07StatementPins.lean` and `ECRuntimeTest/P07AxiomAudit.lean`, but their
-statements have **no recorded maintainer approval**, and the roadmap file quotes no
-result of the paper to check them against. The source numbering T1–T16, C1 and the
-status descriptions are the branch author's, not audited. None is counted in the
-estimate above. Each retains the hypotheses and counting convention of its Lean
-statement.
+Status levels, as counted in the estimate above (credit in brackets):
+
+- **Certified paper-level result** (1): T4, T6, T7, T14, T16.
+- **Certified supporting chain / paper theorem not yet closed** (0.5): T1, T3, T5,
+  T8–T11, T13, C1, T15.
+- **Open** (0): T2, T12.
 
 A *corrected* counterpart proves a modified statement, not the printed one. The drift
 counterparts (T8–T11, T13, C1) assume drift conditioned on the full process history

@@ -4,7 +4,7 @@ aliases: [P01]
 roadmap: ../../roadmap/papers/boettcher-doerr-neumann-2010.md
 ---
 
-# P01 — Böttcher, Doerr and Neumann: LeadingOnes fixed and adaptive rates (~85%)
+# P01 — Böttcher, Doerr and Neumann: LeadingOnes fixed and adaptive rates (~95%)
 
 **Verified headline results**
 
@@ -40,26 +40,23 @@ roadmap: ../../roadmap/papers/boettcher-doerr-neumann-2010.md
 
 **Not yet verified in the same source-paper form**
 
-- An **explicit asymptotic theorem** for the optimized adaptive schedule of
-  the form `E[T_opt]/n² → C_adapt` with the paper's approximately `0.68`
-  constant, followed by its numerical comparison with the best fixed-rate
-  `~0.77 n²` coefficient. Unapproved counterparts exist (below); until their
-  statements are approved this item stays open.
+- The **correspondence of the finite adaptive enclosure to source Theorems 5–6**,
+  which depends on the body's schedule indexing (see below).
 - A version-specific check of **all secondary publication corollaries and
   boundary/initialization conventions**. The certified results are substantial
   but not a literal transcription of every result in the proceedings paper.
 
-## Unapproved counterparts, merged 11 December 2026 (not counted)
+## Results merged 11 December 2026 (statements approved 15 December 2026)
 
-These theorems entered `main` with the P01/P07/P10 continuation merge (see
-[`history/repository.md`](../../history/repository.md)). They compile with the
-standard axioms only and have pins and witnesses in
-`ECRuntimeTest/P01StatementPins.lean` and `ECRuntimeTest/P01AxiomAudit.lean`, but their
-statements have **no recorded maintainer approval**, and the roadmap file quotes no
-numbered result of the paper to check them against. Source theorem and lemma numbers
-below are the branch author's attribution, not audited. They are therefore not
-counted in the estimate above. Each retains the hypotheses and counting convention of
-its Lean statement.
+These theorems entered `main` with the P01/P07/P10 continuation merge; their
+statements were approved by Jiri Kovar on 15 December 2026 (see
+[`history/repository.md`](../../history/repository.md)). They compile with the standard
+axioms only and have pins and witnesses in `ECRuntimeTest/P01StatementPins.lean` and
+`ECRuntimeTest/P01AxiomAudit.lean`. They are **certified paper-level results** for the
+fixed-rate optimization and the adaptive asymptotic, and are counted in the estimate
+above. The roadmap file quotes no numbered result of the paper, so the source theorem
+and lemma numbers below are the branch author's attribution. Each retains the
+hypotheses and counting convention of its Lean statement.
 
 - **Finite-dimensional fixed-rate optimization and limits:**
   [`leadingOnes_fixedRate_finite_unique_minimum`](../../../ECRuntime/LeadingOnesFiniteStationaryRate.lean)

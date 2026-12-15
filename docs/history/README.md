@@ -73,3 +73,4 @@ per-stage verification reviews written to `.verify/stage-<N>/review.txt` by
 |  | 2026-10-26 | [`repository`](repository.md) | [Literature-roadmap snapshot: merged results (26 October 2026)](repository.md#literature-roadmap-snapshot-merged-results-26-october-2026) |
 |  | 2026-12-11 | [`repository`](repository.md) | [P01/P07/P10 continuation merge — full gate green (11 December 2026)](repository.md#p01p07p10-continuation-merge--full-gate-green-11-december-2026) |
 |  | 2026-12-11 | [`repository`](repository.md) | [P01/P07/P10 continuation — audit and documentation correction (11 December 2026)](repository.md#p01p07p10-continuation--audit-and-documentation-correction-11-december-2026) |
+|  | 2026-12-15 | [`repository`](repository.md) | [P01/P07/P10 continuation — statement approval and coverage estimates (15 December 2026)](repository.md#p01p07p10-continuation--statement-approval-and-coverage-estimates-15-december-2026) |

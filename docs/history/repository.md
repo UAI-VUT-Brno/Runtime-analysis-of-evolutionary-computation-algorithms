@@ -326,3 +326,45 @@ verbatim quotations of the three papers in `docs/roadmap/papers/`; the T2, T12 a
 constructions and the C4.3 failing step, from the branch author; statement approval;
 P07 coverage beyond the sampled witnesses; `NonVacuity.lean` entries; and the facade
 index's origin classification.
+
+## P01/P07/P10 continuation — statement approval and coverage estimates (15 December 2026)
+
+Statements approved by Jiri Kovar on 2026-12-15.
+
+The approval was given in the review of the merge pull request and covers every Lean
+statement the P01/P07/P10 continuation merge added or generalized. No quotation of the
+three papers was on file at the time of approval; fidelity to the papers and the source
+numbering T1–T16, C1, T3.1–L6.7 rest on the approver's judgment, informed by the
+audit above. The approval does not cover the claimed errors in the papers — the T2, T12
+and unrestricted-T15 counterexamples, the C4.3 repair, and P01's 16/16.1% and `0.77201`
+discrepancies — for which no Lean statement or recorded argument exists; they remain
+reports pending evidence.
+
+Fresh coverage estimates, by the rule in
+[`current/README.md`](../current/README.md#meaning-of-the-coverage-estimates): credit 1
+for a counterpart of the published claim, 0.5 for a restricted, corrected or
+stronger-hypothesis counterpart, 0 for an open family. The inventories are the paper
+pages' lists, which replace the six-family inventories of 26 October.
+
+| Paper | Inventory | Score | Estimate | Was |
+|---|---|---:|---:|---:|
+| P01 | six core families | 6/6 | ~95% | ~85% (5/6) |
+| P07 | T1–T16 and C1 | 10/17 | ~60% | ~40% (2.5/6) |
+| P10 | T3.1, T4.1, C4.2, C4.3, T5.1, L6.1, T6.2–T6.5, C6.6, L6.7 | 12/12 | ~95% | ~35% (2/6) |
+
+P07 in detail: credit 1 for T4, T6, T7, T14 and T16; 0.5 for T1 and T3 (corrected
+statements), T5 (corrected odd-dimensional convention), T8–T11, T13 and C1
+(full-history drift hypotheses) and T15 (subfamilies only); 0 for T2 and T12. A
+complete score caps the estimate at ~95%, as for P02, because no row claims a
+completely certified paper.
+
+Updated with this entry: the P01, P07 and P10 rows and denominators in
+`docs/current/README.md`; the three paper pages, whose merged counterparts are no
+longer marked unapproved and now carry status levels; the B2, A2 and A3 targets in
+`frontier.toml`, now `merged`, whose status definition is widened to cover this
+merge; and the linear-function item in `CLAUDE.md`.
+
+Deliberately deferred: verbatim quotations of the three papers, which would let the
+estimates be checked rather than taken from the branch author's inventory; the
+counterexample constructions and the C4.3 failing step; `NonVacuity.lean` entries; M4,
+which stays open because T5 is only partly covered.

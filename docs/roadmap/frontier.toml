@@ -13,8 +13,11 @@
 #
 # status values:
 #   promoted  -- compiler-promoted through a recorded stage, full gate green
-#   merged    -- certified by the 547-module merge (full gate green in
-#                `verify.ps1 -Stage merge-547`), not through a recorded stage
+#   merged    -- certified by a bulk merge, not through a recorded stage: the
+#                547-module merge (full gate green in `verify.ps1 -Stage merge-547`)
+#                or the P01/P07/P10 continuation merge (full gate green in
+#                `verify.ps1 -Stage merge-p01-p07-p10-pr`; statements approved by
+#                Jiri Kovar on 2026-12-15)
 #   active    -- the current stage target
 #   open      -- ready to attempt, dependencies met
 #   blocked   -- needs a semantic framework the repository lacks
@@ -123,8 +126,8 @@ paper = "Witt (2013), Combinatorics Probability and Computing 22(2)"
 doi = "10.1017/S0963548312000600"
 goal = "extend p = c/n from c <= log 3 to all fixed c > 0, sharp factor e^c/c"
 new_framework = "none"
-status = "open"
-note = "obstacle is the finite drift certificate outside C3, not the semantics. The 11 December 2026 continuation merge added an unapproved counterpart for affine objectives with all-nonzero weights (onePlusOne_nonzeroAffine_runtimeSup_eventually_le_sharpUpper; docs/current/papers/witt-2013.md): the next step is statement approval against source quotations, not new proofs"
+status = "merged"
+note = "closed by the P01/P07/P10 continuation merge for affine objectives with all-nonzero weights: onePlusOne_nonzeroAffine_runtimeSup_eventually_le_sharpUpper (docs/current/papers/witt-2013.md). Statements approved 2026-12-15 without a source quotation on file; weights with a zero coordinate are not covered"
 
 [[target]]
 id = "A3"
@@ -133,8 +136,8 @@ paper = "Witt (2013), second target"
 doi = "10.1017/S0963548312000600"
 goal = "matching lower bound and optimality of c = 1"
 new_framework = "process-level lower-bound theorem"
-status = "open"
-note = "the 11 December 2026 continuation merge added unapproved counterparts (onePlusOne_nonzeroAffine_fixedScale_eventual_uniformMeanLower, onePlusOne_nonzeroAffine_uniformRate_eventual_optimalMeanLower; docs/current/papers/witt-2013.md): the next step is statement approval against source quotations, not new proofs"
+status = "merged"
+note = "closed by the P01/P07/P10 continuation merge for affine objectives with all-nonzero weights: onePlusOne_nonzeroAffine_fixedScale_eventual_uniformMeanLower and onePlusOne_nonzeroAffine_uniformRate_eventual_optimalMeanLower (docs/current/papers/witt-2013.md). Statements approved 2026-12-15 without a source quotation on file"
 
 [[target]]
 id = "A4"
@@ -190,7 +193,7 @@ paper = "Boettcher, Doerr & Neumann (2010)"
 goal = "optimal static LeadingOnes rate p ~ 1.59/n, runtime ~ 0.77 n^2"
 new_framework = "none (real asymptotic optimization)"
 status = "merged"
-note = "LeadingOnesOptimalRate: E[T]/n^2 -> (e^c-1)/(2c^2) for p = c/n, and a unique optimal c in (1,2) with (2-c)e^c = 2, minimal over all c > 0. The decimals 1.59 and 0.77 are not certified as numerical enclosures. The 11 December 2026 continuation merge added unapproved counterparts (finite-n optimum and limits, rounding 1.5936 / 0.77207; docs/current/papers/boettcher-doerr-neumann-2010.md): the next step is statement approval against source quotations, not new proofs"
+note = "LeadingOnesOptimalRate: E[T]/n^2 -> (e^c-1)/(2c^2) for p = c/n, and a unique optimal c in (1,2) with (2-c)e^c = 2, minimal over all c > 0. The decimals 1.59 and 0.77 are not certified as numerical enclosures. The P01/P07/P10 continuation merge added the finite-n optimum, its limits and the certified rounding 1.5936 / 0.77207 (docs/current/papers/boettcher-doerr-neumann-2010.md); statements approved 2026-12-15"
 
 [[target]]
 id = "B2"
@@ -198,8 +201,8 @@ paper_file = "papers/boettcher-doerr-neumann-2010.md"
 paper = "Boettcher, Doerr & Neumann (2010), second target"
 goal = "fitness-dependent adaptive rate, ~ 0.68 n^2"
 new_framework = "state-dependent mutation kernel"
-status = "open"
-note = "partly merged: exact adaptive runtime and the optimal schedule p_i = 1/(i+1) (docs/current/papers/boettcher-doerr-neumann-2010.md). Remaining: the asymptotic E[T_opt]/n^2 -> ~0.68 and its comparison with B1. The 11 December 2026 continuation merge added unapproved counterparts for both (limit e/4, eventual strict improvement over every fixed scale): the next step is statement approval against source quotations, not new proofs"
+status = "merged"
+note = "exact adaptive runtime and the optimal schedule p_i = 1/(i+1) by the 547-module merge; the asymptotic E[T_opt]/n^2 -> e/4 ~ 0.68 and eventual strict improvement over every fixed scale by the P01/P07/P10 continuation merge (docs/current/papers/boettcher-doerr-neumann-2010.md). Statements approved 2026-12-15; correspondence of the finite enclosure to source Theorems 5-6 is unsettled"
 
 [[target]]
 id = "B4"
@@ -322,7 +325,7 @@ arxiv = "2004.09613"
 goal = "Theorems 4 and 5 across all operators, initializations, mutation rates and parameter ranges"
 new_framework = "unassessed"
 status = "open"
-note = "the RLS/OneMax and fixed-rate uniform-start LeadingOnes subcases are merged. The 11 December 2026 continuation merge added unapproved counterparts for T4 and T5 across several operators and for most other P07 families (docs/current/papers/buzdalov-et-al-2020.md): the next step is statement approval against source quotations, not new proofs"
+note = "the RLS/OneMax and fixed-rate uniform-start LeadingOnes subcases are merged. The P01/P07/P10 continuation merge (statements approved 2026-12-15) certifies T4 for standard/RLS, resampling, shifted and fast mutation; T5 only with a corrected odd-dimensional convention, which keeps this target open (docs/current/papers/buzdalov-et-al-2020.md)"
 
 [[target]]
 id = "M5"
