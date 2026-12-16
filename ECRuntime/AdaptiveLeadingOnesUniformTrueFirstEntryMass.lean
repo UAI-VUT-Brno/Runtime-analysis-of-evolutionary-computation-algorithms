@@ -15,18 +15,18 @@ rate-invariant probability mass identification for Stage 305. -/
 /-- The probability of ever visiting an exact nonterminal level,
 averaged over uniform initial states, equals the certified eventual
 exact-entry mass. This is a genuine infinite-path event assertion. -/
-theorem proposed_leadingOnesAdaptive_uniformTrueFirstVisitMass_eq_eventualExactEntry
+theorem leadingOnesAdaptive_uniformTrueFirstVisitMass_eq_eventualExactEntry
     (n : Nat) [MeasurableSpace (BitString n)]
     [MeasurableSingletonClass (BitString n)]
     (rate : Nat → Real)
-    (hrate : ∀ j : Nat, j ≤ n → 0 < rate j ∧ rate j < 1)
+    (hrate : ∀ j : ℕ, j ≤ n → 0 ≤ rate j ∧ rate j ≤ 1)
     (i : Fin n) :
     ((Fintype.card (BitString n) : ENNReal)⁻¹) *
       ∑ x : BitString n, ∑' k : Nat,
         transitionTrajectoryMeasure
           (leadingOnesAdaptiveTransition rate)
           (proposed_leadingOnesAdaptive_transition_stochastic rate
-            (fun j hj => ⟨(hrate j hj).1.le, (hrate j hj).2.le⟩)) x
+            (hrate)) x
           {path : Nat → BitString n |
             leadingOnes (transitionTrajectoryState x path k) = i.val ∧
             ∀ s : Nat, s < k →
@@ -38,7 +38,7 @@ theorem proposed_leadingOnesAdaptive_uniformTrueFirstVisitMass_eq_eventualExactE
   -- The finite-history total-crossing average (Stage 222) is insufficient:
   -- it includes paths that skip i, and would overcount by a factor two.
   have hrate0 : ∀ j : Nat, j ≤ n → 0 ≤ rate j ∧ rate j ≤ 1 :=
-    fun j hj => ⟨(hrate j hj).1.le, (hrate j hj).2.le⟩
+    hrate
   let P : TransitionMatrix (BitString n) := leadingOnesAdaptiveTransition rate
   let hP : IsStochastic P :=
     proposed_leadingOnesAdaptive_transition_stochastic rate hrate0
@@ -90,5 +90,27 @@ theorem proposed_leadingOnesAdaptive_uniformTrueFirstVisitMass_eq_eventualExactE
           apply tsum_congr
           intro t
           exact htime t
+
+/-- Compatibility with the previously exported interior-schedule statement. -/
+theorem proposed_leadingOnesAdaptive_uniformTrueFirstVisitMass_eq_eventualExactEntry
+    (n : Nat) [MeasurableSpace (BitString n)]
+    [MeasurableSingletonClass (BitString n)]
+    (rate : Nat → Real)
+    (hrate : ∀ j : Nat, j ≤ n → 0 < rate j ∧ rate j < 1)
+    (i : Fin n) :
+    ((Fintype.card (BitString n) : ENNReal)⁻¹) *
+      ∑ x : BitString n, ∑' k : Nat,
+        transitionTrajectoryMeasure
+          (leadingOnesAdaptiveTransition rate)
+          (proposed_leadingOnesAdaptive_transition_stochastic rate
+            (fun j hj => ⟨(hrate j hj).1.le, (hrate j hj).2.le⟩)) x
+          {path : Nat → BitString n |
+            leadingOnes (transitionTrajectoryState x path k) = i.val ∧
+            ∀ s : Nat, s < k →
+              leadingOnes (transitionTrajectoryState x path s) ≠ i.val} =
+      leadingOnesAdaptiveEventualFirstCrossingExactMass rate i := by
+  exact leadingOnesAdaptive_uniformTrueFirstVisitMass_eq_eventualExactEntry
+    n rate (fun j hj => ⟨(hrate j hj).1.le, (hrate j hj).2.le⟩) i
+
 
 end ECRuntime

@@ -34,7 +34,26 @@ def facades : List Name :=
    `ECRuntime.WittStandardRuntimeTail,
    `ECRuntime.WittMutationLogThreeRuntime,
    `ECRuntime.WittMutationSharpRuntimeAsymptotics,
-   `ECRuntime.StaticUnaryUnbiasedCorrectedLeftGain]
+   `ECRuntime.StaticUnaryUnbiasedCorrectedLeftGain,
+   `ECRuntime.OneMaxUnaryFixedTargetHarmonic,
+   `ECRuntime.WittAllFixedScaleUpper,
+   `ECRuntime.LeadingOnesOptimalAdaptiveAsymptotics,
+   `ECRuntime.IndependentBitCountStochasticOrder,
+   `ECRuntime.BinomialHarmonicTargetCorrection,
+   `ECRuntime.OneMaxUnaryUniformFixedTarget,
+   `ECRuntime.HistorySelectedMutationCDF,
+   `ECRuntime.OneMaxUnarySharpUniformTarget,
+   `ECRuntime.OneMaxUnaryAllDimensionSharpUniformTarget,
+   `ECRuntime.HistoryMutationSurvivalComparison,
+   `ECRuntime.HistoryMutationTrajectory,
+   `ECRuntime.HistoryMutationUniformInitialization,
+   `ECRuntime.LeadingOnesUnaryEntryResidence,
+   `ECRuntime.LeadingOnesUnaryOccupation,
+   `ECRuntime.HistoryMutationOptimumTransport,
+   `ECRuntime.GenericDriftLowerFiniteHorizonResearch,
+   `ECRuntime.FitnessLevelHistory,
+   `ECRuntime.GraphConnectivityMutation,
+   `ECRuntime.WittMutationRuntimeTail]
 
 /-- Public-facing terminal result modules added by the 547-module certified merge.
 
@@ -138,6 +157,34 @@ def mergedPublicFacades : List Name :=
     `ECRuntime.OneMaxEAWeightedFiniteHorizonTarget,
     `ECRuntime.OneMaxEAWeightedTargetRuntime,
     `ECRuntime.OneMaxEAZeroDriftRuntimeLower,
+    `ECRuntime.OneMaxIndependentBitSharpDrift,
+    `ECRuntime.OneMaxIndependentBitRareJump,
+    `ECRuntime.ResamplingBitMutation,
+    `ECRuntime.AdaptiveLeadingOnesScoreFiberEntry,
+    `ECRuntime.LeadingOnesOperatorClosedForms,
+    `ECRuntime.AdaptiveLeadingOnesJointSuffix,
+    `ECRuntime.OneMaxIndependentBitLogDrift,
+    `ECRuntime.IndependentBitMaskShell,
+    `ECRuntime.OneMaxSourceInterval,
+    `ECRuntime.AdaptiveLeadingOnesSourceRecurrence,
+    `ECRuntime.OneMaxIndependentBitHarmonicDrift,
+    `ECRuntime.OneMaxSourceHighStart,
+   `ECRuntime.OneMaxSourceHarmonicExcess,
+   `ECRuntime.OneMaxUniformInitializationConcentration,
+    `ECRuntime.OneMaxSourceCappedDrift,
+    `ECRuntime.OneMaxInitializedRuntimeLower,
+    `ECRuntime.OneMaxSourceInitialization,
+    `ECRuntime.LeadingOnesFiniteStationaryRate,
+    `ECRuntime.HistoryMutationQueryMeanLower,
+    `ECRuntime.OneMaxSourceRuntimeLower,
+    `ECRuntime.HistoryMutationSourceAsymptotics,
+    `ECRuntime.HistoryMutationFixedScaleLower,
+    `ECRuntime.MuPlusOnePopulation,
+    `ECRuntime.FastBitMutation,
+    `ECRuntime.OneMaxIndependentBitIntervalDrift,
+    `ECRuntime.ShiftedBitMutation,
+    `ECRuntime.OneMaxIndependentBitRareCalibration,
+    `ECRuntime.AdaptiveLeadingOnesScoreFiberRuntime,
     `ECRuntime.OneMaxUnaryStochasticDomination,
     `ECRuntime.RLS2016LeadingOnesInitialization,
     `ECRuntime.RLSAllDimensionEventualNegativeCorrection,
@@ -209,16 +256,18 @@ def orphanAllowlist : List Name :=
 /-- Axioms a promoted theorem may depend on. -/
 def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
-/-- Equation lemmas, match auxiliaries, recursors and the rest of what Lean
+/-- Equation lemmas, reserved congruence helpers, match auxiliaries, recursors and what Lean
 synthesises alongside a written declaration. They carry no authorship, so holding
 them to a documentation standard is noise. -/
 def isGenerated (n : Name) : Bool :=
   match n with
+  | .str (.str _ "mk") "inj" => true
   | .str _ s =>
       s == "eq_def" || s == "induct" || s == "below" || s == "brecOn" ||
       s == "ibelow" || s == "binductionOn" || s == "rec" || s == "recOn" ||
       s == "casesOn" || s == "injEq" || s == "sizeOf_spec" || s == "noConfusion" ||
       s == "noConfusionType" || s == "mk" || s == "ofNat" || s == "toCtorIdx" ||
+      s == "ctorIdx" || s == "congr_simp" ||
       s.startsWith "eq_" || s.startsWith "match_" || s.startsWith "proof_" ||
       s.startsWith "_"
   | _ => false

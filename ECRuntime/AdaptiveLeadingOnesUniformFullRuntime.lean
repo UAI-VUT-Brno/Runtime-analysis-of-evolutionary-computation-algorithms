@@ -28,20 +28,25 @@ private theorem proof67_finiteSum_tsum_swap
       intro t
       rw [tsum_fintype]
 
-/-! P01: paper-level target, not an auxiliary conditional-residence theorem.
+/-!
+Historical checkpoint/design notes follow. Current endpoint extensions and
+local verification are recorded in the P01 theorem-completion roadmap.
+
+ P01: paper-level target, not an auxiliary conditional-residence theorem.
 The remaining bridge is between the Bellman expected runtime and the sum of
 nonterminal exact-score occupation measures, with a valid exchange of the
 finite level sum and monotone countable time sum. The occupation terms are
 already independently formalized in the certified Stage 305/388 chain.
 No assertion about the equality below is promoted before Lean discharges it. -/
 
-/-- Exact uniform-initial expected optimization time for an arbitrary
-strictly interior fitness-dependent LeadingOnes mutation schedule. -/
-theorem proposed_leadingOnesAdaptive_uniformRuntime_eq_halfExitSum
+/-- Exact uniform-initial expected optimization time for an admissible
+fitness-dependent schedule with positive hazards at all nonterminal levels. -/
+theorem leadingOnesAdaptive_uniformRuntime_eq_halfExitSum_of_pos_exitMass
     (n : Nat) [MeasurableSpace (BitString n)]
     [MeasurableSingletonClass (BitString n)]
     (rate : Nat → Real)
-    (hinterior : ∀ j : Nat, j ≤ n → 0 < rate j ∧ rate j < 1) :
+    (hrate : ∀ j : ℕ, j ≤ n → 0 ≤ rate j ∧ rate j ≤ 1)
+    (hexit : ∀ j : ℕ, j < n → 0 < rate j * (1 - rate j) ^ j) :
     ((Fintype.card (BitString n) : ENNReal)⁻¹) *
       (∑ x : BitString n,
         runtimeSup (leadingOnesAdaptiveTransition rate)
@@ -50,8 +55,6 @@ theorem proposed_leadingOnesAdaptive_uniformRuntime_eq_halfExitSum
         (1 / 2 : ENNReal) *
           ENNReal.ofReal ((rate i.val * (1 - rate i.val) ^ i.val)⁻¹) := by
   classical
-  let hrate : ∀ j : Nat, j ≤ n → 0 ≤ rate j ∧ rate j ≤ 1 :=
-    fun j hj => ⟨(hinterior j hj).1.le, (hinterior j hj).2.le⟩
   let P : TransitionMatrix (BitString n) := leadingOnesAdaptiveTransition rate
   let hP : IsStochastic P :=
     proposed_leadingOnesAdaptive_transition_stochastic rate hrate
@@ -75,8 +78,8 @@ theorem proposed_leadingOnesAdaptive_uniformRuntime_eq_halfExitSum
         (∑ x : BitString n, ∑' t : Nat, mass x t i) =
       (1 / 2 : ENNReal) *
         ENNReal.ofReal ((rate i.val * (1 - rate i.val) ^ i.val)⁻¹) := by
-    exact proposed_leadingOnesAdaptive_uniformOccupation_eq_halfResidence
-      n rate hinterior i
+    exact leadingOnesAdaptive_uniformOccupation_eq_halfResidence_of_pos_exitMass
+      n rate hrate hexit i
   calc
     ((Fintype.card (BitString n) : ENNReal)⁻¹) *
       (∑ x : BitString n, runtimeSup P (leadingOnesTarget n) x) =
@@ -114,5 +117,24 @@ theorem proposed_leadingOnesAdaptive_uniformRuntime_eq_halfExitSum
             apply Finset.sum_congr rfl
             intro i _
             exact hlevel i
+
+/-- Compatibility with the previously exported interior-schedule statement. -/
+theorem proposed_leadingOnesAdaptive_uniformRuntime_eq_halfExitSum
+    (n : Nat) [MeasurableSpace (BitString n)]
+    [MeasurableSingletonClass (BitString n)]
+    (rate : Nat → Real)
+    (hinterior : ∀ j : Nat, j ≤ n → 0 < rate j ∧ rate j < 1) :
+    ((Fintype.card (BitString n) : ENNReal)⁻¹) *
+      (∑ x : BitString n,
+        runtimeSup (leadingOnesAdaptiveTransition rate)
+          (leadingOnesTarget n) x) =
+      ∑ i : Fin n,
+        (1 / 2 : ENNReal) *
+          ENNReal.ofReal ((rate i.val * (1 - rate i.val) ^ i.val)⁻¹) := by
+  apply leadingOnesAdaptive_uniformRuntime_eq_halfExitSum_of_pos_exitMass n rate
+    (fun j hj => ⟨(hinterior j hj).1.le, (hinterior j hj).2.le⟩) ?_
+  intro j hj
+  exact mul_pos (hinterior j hj.le).1 (pow_pos (sub_pos.mpr (hinterior j hj.le).2) j)
+
 
 end ECRuntime

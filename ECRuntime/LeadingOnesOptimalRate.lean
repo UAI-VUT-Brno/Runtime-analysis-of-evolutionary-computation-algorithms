@@ -48,7 +48,7 @@ private theorem leadingOnes_fin_sum_pow_mul_sub_one (r : Real) (n : Nat) :
         _ = r ^ (n + 1) - 1 := by rw [pow_succ]; ring
 
 /-- Finite geometric closed form, valid also for dimension zero. -/
-private theorem leadingOnes_uniform_formula_geometric
+theorem leadingOnes_uniform_formula_geometric
     (n : Nat) (p : Real) (hp : p ≠ 0) (hb : 1 - p ≠ 0) :
     leadingOnesUniformExpectedRuntimeFormula n p =
       ((1 - p) / (2 * p ^ 2)) * (((1 - p)⁻¹) ^ n - 1) := by
@@ -548,5 +548,65 @@ theorem leadingOnes_fixedRate_unique_optimum :
   · exact stage111_global_minimum_of_stationary_root c hc1 hroot
   · intro d hd1 _hd2 hdroot
     exact stage111_stationary_unique d c hd1 hc1 hdroot hroot
+
+/-- Derivative of the exact finite-dimensional fixed-rate LeadingOnes mean.
+Its numerator governs the genuine finite-dimensional optimum, independently
+of the separate limiting fixed-scale coefficient. -/
+theorem leadingOnes_fixedRate_finite_hasDerivAt
+    (n : ℕ) (hn : 1 ≤ n) (p : ℝ) (hp0 : 0 < p) (hp1 : p < 1) :
+    HasDerivAt (leadingOnesUniformExpectedRuntimeFormula n)
+      ((((n : ℝ) + 1) * p - 2 + (2 - p) * (1 - p) ^ n) /
+        (2 * p ^ 3 * (1 - p) ^ n)) p := by
+  have hp : p ≠ 0 := ne_of_gt hp0
+  have hb : 1 - p ≠ 0 := ne_of_gt (sub_pos.mpr hp1)
+  have hbase : HasDerivAt (fun x : ℝ => 1 - x) (-1) p := by
+    convert (hasDerivAt_id p).const_sub (1 : ℝ) using 1
+    all_goals rfl
+  have hden : HasDerivAt (fun x : ℝ => 2 * x ^ 2) (4 * p) p := by
+    have h := ((hasDerivAt_id p).pow 2).const_mul (2 : ℝ)
+    convert h using 1
+    all_goals first | rfl | norm_num [id_eq]; ring
+  have hA : HasDerivAt (fun x : ℝ => (1 - x) / (2 * x ^ 2))
+      ((p - 2) / (2 * p ^ 3)) p := by
+    have h := hbase.div hden (by positivity : 2 * p ^ 2 ≠ 0)
+    convert h using 1
+    all_goals first | rfl | field_simp [hp]; ring
+  have hInv : HasDerivAt (fun x : ℝ => (1 - x)⁻¹) (((1 - p)⁻¹) ^ 2) p := by
+    convert hbase.inv hb using 1
+    all_goals first | rfl | norm_num [inv_pow]
+  have hexponent : n - 1 + 2 = n + 1 := by omega
+  have hPow : HasDerivAt (fun x : ℝ => ((1 - x)⁻¹) ^ n)
+      ((n : ℝ) * ((1 - p)⁻¹) ^ (n + 1)) p := by
+    convert hInv.pow n using 1
+    all_goals first | rfl | rw [mul_assoc, ← pow_add, hexponent]
+  have hreduce : (1 - p) * ((1 - p)⁻¹) ^ (n + 1) = ((1 - p)⁻¹) ^ n := by
+    rw [pow_succ]
+    calc
+      _ = ((1 - p) * (1 - p)⁻¹) * ((1 - p)⁻¹) ^ n := by ring
+      _ = _ := by rw [mul_inv_cancel₀ hb, one_mul]
+  have hterm : (1 - p) / (2 * p ^ 2) *
+      ((n : ℝ) * ((1 - p)⁻¹) ^ (n + 1)) =
+      (n : ℝ) / (2 * p ^ 2) * ((1 - p)⁻¹) ^ n := by
+    calc
+      _ = (n : ℝ) / (2 * p ^ 2) * ((1 - p) * ((1 - p)⁻¹) ^ (n + 1)) := by ring
+      _ = _ := by rw [hreduce]
+  have hcoefficient : ((p - 2) / (2 * p ^ 3)) * (((1 - p)⁻¹) ^ n - 1) +
+      ((1 - p) / (2 * p ^ 2)) * ((n : ℝ) * ((1 - p)⁻¹) ^ (n + 1)) =
+      (((n : ℝ) + 1) * p - 2 + (2 - p) * (1 - p) ^ n) /
+        (2 * p ^ 3 * (1 - p) ^ n) := by
+    rw [hterm]
+    simp only [inv_pow]
+    field_simp [hp, pow_ne_zero n hb]
+    ring
+  let Q : ℝ → ℝ := fun x => ((1 - x) / (2 * x ^ 2)) * (((1 - x)⁻¹) ^ n - 1)
+  have hQ : HasDerivAt Q
+      ((((n : ℝ) + 1) * p - 2 + (2 - p) * (1 - p) ^ n) /
+        (2 * p ^ 3 * (1 - p) ^ n)) p := by
+    have h := hA.mul (hPow.sub_const (1 : ℝ))
+    convert h using 1 <;> first | rfl | exact hcoefficient | exact hcoefficient.symm
+  apply hQ.congr_of_eventuallyEq
+  have hnear : ∀ᶠ x : ℝ in nhds p, x ∈ Set.Ioo (0 : ℝ) 1 := isOpen_Ioo.mem_nhds ⟨hp0, hp1⟩
+  filter_upwards [hnear] with x hx
+  exact leadingOnes_uniform_formula_geometric n x (ne_of_gt hx.1) (ne_of_gt (sub_pos.mpr hx.2))
 
 end ECRuntime

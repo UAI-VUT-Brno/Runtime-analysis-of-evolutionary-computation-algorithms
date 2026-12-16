@@ -18,7 +18,7 @@ full-library verification and promotion approval remain separate gates.
 
 /-- The singleton improving masks are a subevent of all strict OneMax
 improvements. We use the original mask measure, not a conditioned law. -/
-private theorem oneMaxUnary_progress_mass_lower_bound
+theorem oneMaxUnary_progress_mass_lower_bound
     {n : Nat} (law : StaticUnaryUnbiasedMutation n) (hn : 0 < n)
     (x : BitString n) :
     (oneMaxPotential x : Real) * (law.oneBitMass / (n : Real)) ≤

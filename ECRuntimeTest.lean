@@ -7,6 +7,10 @@ import ECRuntimeTest.Stage165NonVacuity
 import ECRuntimeTest.VerifiedPapersAxiomAudit
 import ECRuntimeTest.VerifiedPapersStatementPins
 
+import ECRuntimeTest.P07StatementPins
+import ECRuntimeTest.P10StatementPins
+import ECRuntimeTest.P01StatementPins
+
 /-!
 # ECRuntimeTest
 

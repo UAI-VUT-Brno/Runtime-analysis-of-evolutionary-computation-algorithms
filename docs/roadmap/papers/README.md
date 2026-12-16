@@ -15,7 +15,7 @@ introduction and search methodology remain in sections 5 and 6 of the archived
 |---|---|---|---|
 | [`antipov-doerr-2020`](antipov-doerr-2020.md) | Antipov & Doerr (2020) | D5 |  |
 | [`antipov-doerr-2021`](antipov-doerr-2021.md) | Antipov & Doerr (2021) | D1 (open) |  |
-| [`boettcher-doerr-neumann-2010`](boettcher-doerr-neumann-2010.md) | Böttcher, Doerr & Neumann (2010) | B1 (merged), B2 (open) | [yes](../../current/papers/boettcher-doerr-neumann-2010.md) |
+| [`boettcher-doerr-neumann-2010`](boettcher-doerr-neumann-2010.md) | Böttcher, Doerr & Neumann (2010) | B1 (merged), B2 (merged) | [yes](../../current/papers/boettcher-doerr-neumann-2010.md) |
 | [`buskulic-doerr-2021`](buskulic-doerr-2021.md) | Buskulic & Doerr (2021) | C6 |  |
 | [`buzdalov-doerr-2020`](buzdalov-doerr-2020.md) | Buzdalov & Doerr (2020) | C8 |  |
 | [`buzdalov-doerr-2021`](buzdalov-doerr-2021.md) | Buzdalov & Doerr (2021) | C9 (open) |  |
@@ -52,4 +52,4 @@ introduction and search methodology remain in sections 5 and 6 of the archived
 | [`lengler-spooner-2015`](lengler-spooner-2015.md) | Lengler & Spooner (2015) | A7 (open) |  |
 | [`population-and-crossover`](population-and-crossover.md) | Population and crossover algorithms | E1 (blocked) |  |
 | [`sudholt-2013`](sudholt-2013.md) | Sudholt (2013) | B8 |  |
-| [`witt-2013`](witt-2013.md) | Witt (2013) | A2 (open), A3 (open) | [yes](../../current/papers/witt-2013.md) |
+| [`witt-2013`](witt-2013.md) | Witt (2013) | A2 (merged), A3 (merged) | [yes](../../current/papers/witt-2013.md) |
